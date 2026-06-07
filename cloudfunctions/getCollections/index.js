@@ -52,7 +52,7 @@ exports.main = async (event, context) => {
     }
 
     if (groupId) {
-      where.groupIds = _.in([groupId]);
+      where.groupId = groupId;
     }
 
     if (keyword) {
@@ -72,7 +72,7 @@ exports.main = async (event, context) => {
     const skip = (pageNum - 1) * pageSize;
     const collectionsResult = await db.collection('image_collections')
       .where(where)
-      .orderBy('createTime', 'desc')
+      .orderBy('updateTime', 'desc')
       .skip(skip)
       .limit(pageSize)
       .get();
