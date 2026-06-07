@@ -25,6 +25,17 @@
   font-weight: 600;
   .themed(color, --gb-text-primary, @text-primary);
   margin-bottom: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__expand {
+    padding: 4rpx 8rpx;
+    .themed(color, --gb-brand, @brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 // AI 功能区
@@ -115,4 +126,62 @@
   padding-bottom: calc(var(--gb-space-sm, 16rpx) + env(safe-area-inset-bottom));
   .themed(background-color, --gb-bg-card, @bg-card);
   .themed(box-shadow, --gb-shadow-float, 0 -4rpx 16rpx rgba(92, 184, 165, 0.08));
+}
+
+// 全屏编辑器
+.fullscreen-editor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  .themed(background-color, --gb-bg-primary, @bg-primary);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+
+  &--visible {
+    transform: translateX(0);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--gb-space-sm, 16rpx) var(--gb-space-md, 24rpx);
+    padding-top: calc(var(--gb-space-sm, 16rpx) + env(safe-area-inset-top));
+    .themed(background-color, --gb-bg-card, @bg-card);
+    .themed(border-bottom, --gb-border-color, 1rpx solid @border-color);
+    flex-shrink: 0;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64rpx;
+    height: 64rpx;
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__title {
+    font-size: var(--gb-font-lg, 32rpx);
+    font-weight: 600;
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__done {
+    padding: 8rpx 16rpx;
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-brand, @brand);
+    font-weight: 500;
+  }
+
+  &__body {
+    flex: 1;
+    padding: var(--gb-space-md, 24rpx);
+    overflow-y: auto;
+  }
 }

@@ -23,6 +23,9 @@ Page({
 
     // 保存状态
     saving: false,
+
+    // 全屏编辑
+    fullscreenEdit: false,
   },
 
   onLoad(options) {
@@ -130,6 +133,22 @@ Page({
 
   onIntroChange(e) {
     this.setData({ isIntro: e.detail.checked });
+  },
+
+  // ---- 全屏编辑 ----
+
+  /**
+   * 进入全屏编辑模式
+   */
+  onEnterFullscreen() {
+    this.setData({ fullscreenEdit: true });
+  },
+
+  /**
+   * 退出全屏编辑模式
+   */
+  onExitFullscreen() {
+    this.setData({ fullscreenEdit: false });
   },
 
   // ---- AI 功能 ----

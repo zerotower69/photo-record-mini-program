@@ -17,7 +17,12 @@
 
   <!-- 正文 -->
   <view class="form-section">
-    <view class="form-label">正文</view>
+    <view class="form-label">
+      <text>正文</text>
+      <view class="form-label__expand" bind:tap="onEnterFullscreen">
+        <t-icon name="fullscreen" size="36rpx" />
+      </view>
+    </view>
     <t-textarea
       value="{{content}}"
       placeholder="请输入故事内容..."
@@ -60,4 +65,26 @@
   </view>
 
   <t-toast id="t-toast" />
+
+  <!-- 全屏编辑浮层 -->
+  <view class="fullscreen-editor {{fullscreenEdit ? 'fullscreen-editor--visible' : ''}}">
+    <view class="fullscreen-editor__header">
+      <view class="fullscreen-editor__back" bind:tap="onExitFullscreen">
+        <t-icon name="chevron-left" size="40rpx" />
+      </view>
+      <text class="fullscreen-editor__title">编辑正文</text>
+      <view class="fullscreen-editor__done" bind:tap="onExitFullscreen">
+        <text>完成</text>
+      </view>
+    </view>
+    <view class="fullscreen-editor__body">
+      <t-textarea
+        value="{{content}}"
+        placeholder="请输入故事内容..."
+        maxlength="{{5000}}"
+        autosize
+        bind:change="onContentChange"
+      />
+    </view>
+  </view>
 </view>
