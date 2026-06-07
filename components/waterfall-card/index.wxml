@@ -1,0 +1,84 @@
+<!-- ========================================
+  waterfall-card - 瀑布流卡片组件
+  单图直接显示 / 多图 swiper 轮播 + info bar
+  ======================================== -->
+<view
+  class="waterfall-card"
+  wx:if="{{!loading}}"
+  bind:tap="onCardTap"
+  style="width: {{columnWidth}}rpx;"
+>
+  <!-- 单图模式 -->
+  <view wx:if="{{images.length === 1}}" class="waterfall-card__image-wrap">
+    <image
+      class="waterfall-card__image"
+      src="{{images[0].tempFileURL || images[0].fileID}}"
+      mode="widthFix"
+    />
+  </view>
+
+  <!-- 多图 swiper 模式 -->
+  <swiper
+    wx:elif="{{images.length > 1}}"
+    class="waterfall-card__swiper"
+    autoplay="{{true}}"
+    interval="{{3000}}"
+    circular="{{true}}"
+    style="height: {{imageHeight}}rpx;"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(255,255,255,0.5)"
+    indicator-active-color="#5CB8A5"
+  >
+    <swiper-item wx:for="{{displayImages}}" wx:key="index">
+      <image
+        class="waterfall-card__image"
+        src="{{item.tempFileURL || item.fileID}}"
+        mode="aspectFill"
+      />
+    </swiper-item>
+  </swiper>
+
+  <!-- Info bar -->
+  <view class="waterfall-card__info">
+    <!-- 标题 -->
+    <view class="waterfall-card__title">{{collection.title}}</view>
+
+    <!-- 简介预览 -->
+    <view
+      wx:if="{{collection.introStoryPreview}}"
+      class="waterfall-card__intro"
+    >{{collection.introStoryPreview}}</view>
+
+    <!-- 底部：标签 + 分组 -->
+    <view class="waterfall-card__footer">
+      <view class="waterfall-card__tags">
+        <view
+          class="waterfall-card__tag"
+          wx:for="{{displayTags}}"
+          wx:key="index"
+        >{{item}}</view>
+        <view
+          wx:if="{{tagOverflow > 0}}"
+          class="waterfall-card__tag-overflow"
+        >+{{tagOverflow}}</view>
+      </view>
+      <view
+        wx:if="{{groupName}}"
+        class="waterfall-card__group"
+      >{{groupName}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- 骨架屏 -->
+<view
+  wx:else
+  class="waterfall-card waterfall-card--skeleton"
+  style="width: {{columnWidth}}rpx;"
+>
+  <view class="skeleton__image" style="height: {{skeletonHeight}}rpx;"></view>
+  <view class="skeleton__info">
+    <view class="skeleton__line skeleton__line--title"></view>
+    <view class="skeleton__line skeleton__line--short"></view>
+  </view>
+</view>

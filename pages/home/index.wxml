@@ -1,50 +1,119 @@
+<!-- ========================================
+  pages/home - 首页瀑布流
+  导航栏 + 双列瀑布流 + 骨架屏 + FAB
+  ======================================== -->
 <view style="--navbar-h: {{navbarHeight}}px;">
-<nav nav-type="search" />
-<view class="home-container">
-  <view class="home-content">
-    <t-tabs defaultValue="recommend">
-      <t-tab-panel label="推荐" value="recommend">
-        <t-pull-down-refresh
-          value="{{enable}}"
-          bind:refresh="onRefresh"
-          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
-        >
-          <view class="home-card-list">
-            <t-swiper
-              list="{{swiperList}}"
-              navigation="{{ { type: 'dots-bar' } }}"
-              height="488rpx"
-              style="width: 340rpx"
-            />
-            <card
-              wx:for="{{cardInfo}}"
-              wx:key="index"
-              desc="{{item.desc}}"
-              url="{{item.url}}"
-              tags="{{item.tags}}"
-            />
-          </view>
-        </t-pull-down-refresh>
-      </t-tab-panel>
-      <t-tab-panel label="我的关注" value="follow">
-        <view class="home-card-list">
-          <card
-            wx:for="{{focusCardInfo}}"
-            wx:key="index"
-            desc="{{item.desc}}"
-            url="{{item.url}}"
-            tags="{{item.tags}}"
+  <!-- 顶部导航栏 -->
+  <nav nav-type="search" />
+
+  <!-- 主体内容区 -->
+  <view class="home-container">
+    <!-- 标签筛选栏 -->
+    <view class="home-toolbar">
+      <view class="home-toolbar__tag {{tagId ? 'home-toolbar__tag--active' : ''}}" bind:tap="onTagFilterTap">
+        <t-icon name="discount" size="32rpx" />
+        <text>{{tagId ? tagName : '筛选'}}</text>
+      </view>
+      <view wx:if="{{tagId}}" class="home-toolbar__clear" bind:tap="onClearTag">
+        <t-icon name="close" size="28rpx" />
+      </view>
+    </view>
+
+    <!-- 骨架屏（首次加载） -->
+    <view wx:if="{{loading}}" class="waterfall-container">
+      <view class="waterfall-column" style="width: {{columnWidth}}rpx;">
+        <waterfall-card
+          wx:for="{{skeletonLeft}}"
+          wx:key="index"
+          loading="{{true}}"
+          columnWidth="{{columnWidth}}"
+          skeletonHeight="{{item}}"
+        />
+      </view>
+      <view class="waterfall-column" style="width: {{columnWidth}}rpx;">
+        <waterfall-card
+          wx:for="{{skeletonRight}}"
+          wx:key="index"
+          loading="{{true}}"
+          columnWidth="{{columnWidth}}"
+          skeletonHeight="{{item}}"
+        />
+      </view>
+    </view>
+
+    <!-- 瀑布流内容 -->
+    <scroll-view
+      wx:else
+      class="home-scroll"
+      style="height: {{scrollHeight}}px;"
+      scroll-y
+      refresher-enabled
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="onRefresh"
+      bindscrolltolower="onLoadMore"
+      lower-threshold="200"
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view class="waterfall-container">
+        <!-- 左列 -->
+        <view class="waterfall-column" style="width: {{columnWidth}}rpx;">
+          <waterfall-card
+            wx:for="{{leftItems}}"
+            wx:key="_id"
+            collection="{{item}}"
+            columnWidth="{{columnWidth}}"
           />
         </view>
-      </t-tab-panel>
-    </t-tabs>
-  </view>
-</view>
+        <!-- 右列 -->
+        <view class="waterfall-column" style="width: {{columnWidth}}rpx;">
+          <waterfall-card
+            wx:for="{{rightItems}}"
+            wx:key="_id"
+            collection="{{item}}"
+            columnWidth="{{columnWidth}}"
+          />
+        </view>
+      </view>
 
-<view class="home-release">
-  <t-button theme="primary" size="large" icon="add" shape="round" bindtap="goRelease">
-    发布
-  </t-button>
-</view>
-<t-message id="t-message" />
+      <!-- 加载更多状态 -->
+      <view class="home-loadmore">
+        <view wx:if="{{loadingMore}}" class="home-loadmore__loading">
+          <t-icon name="loading" size="32rpx" /> 加载中...
+        </view>
+        <view wx:elif="{{!hasMore && leftItems.length > 0}}" class="home-loadmore__end">
+          没有更多了
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <fab-button />
+
+  <!-- 标签筛选弹窗 -->
+  <t-popup
+    visible="{{showTagPopup}}"
+    placement="bottom"
+    bind:visible-change="onTagPopupChange"
+  >
+    <view class="tag-popup">
+      <view class="tag-popup__title">按标签筛选</view>
+      <view class="tag-popup__list">
+        <view
+          class="tag-popup__item {{tagId === '' ? 'tag-popup__item--active' : ''}}"
+          bind:tap="onSelectTag"
+          data-id=""
+        >全部</view>
+        <view
+          wx:for="{{tags}}"
+          wx:key="_id"
+          class="tag-popup__item {{tagId === item._id ? 'tag-popup__item--active' : ''}}"
+          bind:tap="onSelectTag"
+          data-id="{{item._id}}"
+          data-name="{{item.name}}"
+        >{{item.name}}</view>
+      </view>
+    </view>
+  </t-popup>
 </view>

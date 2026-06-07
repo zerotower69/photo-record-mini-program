@@ -1,40 +1,117 @@
 @import '/variable.less';
 
-@home-tab-item-height: 96rpx;
+// ========================================
+// pages/home - 首页瀑布流样式
+// ========================================
 
 .home-container {
-  // 100vh - tab bar - navbar total height
-  height: calc(100vh - @tab-bar-height - var(--navbar-h, 0px));
   .themed(background-color, --gb-bg-primary, @bg-primary);
+}
 
-  .home-content {
-    height: 100%;
-  }
+// 标签筛选工具栏
+.home-toolbar {
+  display: flex;
+  align-items: center;
+  padding: var(--gb-space-sm, 16rpx) var(--gb-space-md, 24rpx);
+  gap: var(--gb-space-sm, 16rpx);
 
-  .t-tabs {
-    --td-tab-item-tag-height: @home-tab-item-height;
-    --td-tab-font-size: @font-size-small;
-    width: 100%;
-    height: 100%;
+  &__tag {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-secondary, @text-secondary);
+    .themed(background-color, --gb-bg-secondary, @bg-secondary);
+    padding: 10rpx 20rpx;
+    border-radius: 32rpx;
+    border: 1rpx solid var(--gb-border-color, #E8EDEB);
 
-    &__content {
-      height: calc(100% - @home-tab-item-height);
-      overflow: auto;
-      .themed(background-color, --gb-bg-primary, @bg-primary);
+    &--active {
+      .themed(color, --gb-brand, @brand);
+      .themed(background-color, --gb-brand-light, #E8F5F1);
+      .themed(border-color, --gb-brand, @brand);
     }
   }
 
-  .home-card-list {
+  &__clear {
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24rpx 12rpx;
-    padding: 24rpx;
+    align-items: center;
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+    padding: 4rpx;
   }
 }
 
-.home-release {
-  position: fixed;
-  bottom: 208rpx;
-  right: 32rpx;
+// 滚动区域
+.home-scroll {
+  // height 由 JS 动态计算
+}
+
+// 瀑布流容器
+.waterfall-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--gb-space-md, 24rpx);
+  padding-bottom: 160rpx; // 底部留白（FAB + tab bar）
+  gap: var(--gb-space-sm, 16rpx);
+}
+
+.waterfall-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// 加载更多
+.home-loadmore {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--gb-space-lg, 32rpx) 0;
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+
+  &__end {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+}
+
+// 标签弹窗
+.tag-popup {
+  padding: var(--gb-space-lg, 32rpx) var(--gb-space-md, 24rpx);
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  border-radius: var(--gb-radius-lg, 24rpx) var(--gb-radius-lg, 24rpx) 0 0;
+
+  &__title {
+    font-size: var(--gb-font-lg, 32rpx);
+    font-weight: 600;
+    .themed(color, --gb-text-primary, @text-primary);
+    margin-bottom: var(--gb-space-md, 24rpx);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gb-space-sm, 16rpx);
+  }
+
+  &__item {
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-text-secondary, @text-secondary);
+    .themed(background-color, --gb-bg-primary, @bg-primary);
+    padding: 12rpx 28rpx;
+    border-radius: 32rpx;
+    border: 2rpx solid transparent;
+
+    &--active {
+      .themed(color, --gb-brand, @brand);
+      .themed(background-color, --gb-brand-light, #E8F5F1);
+      .themed(border-color, --gb-brand, @brand);
+    }
+  }
 }
