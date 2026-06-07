@@ -1,1 +1,219 @@
-.page { padding: 32rpx; }
+@import '/variable.less';
+
+// ========================================
+// publish - 发布图片集页面样式
+// ========================================
+
+.page {
+  min-height: 100vh;
+  .themed(background-color, --gb-bg-primary, @bg-primary);
+  padding-bottom: 200rpx;
+}
+
+.publish-form {
+  padding: var(--gb-space-lg, 32rpx);
+}
+
+// ---- 分区 ----
+.section {
+  margin-bottom: var(--gb-space-xl, 48rpx);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: var(--gb-space-md, 24rpx);
+  .themed(color, --gb-text-primary, @text-primary);
+  font-size: var(--gb-font-lg, 32rpx);
+  font-weight: 600;
+}
+
+.section-count {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-sm, 24rpx);
+  font-weight: 400;
+}
+
+.section-required {
+  color: var(--gb-error, @error);
+  font-size: var(--gb-font-lg, 32rpx);
+}
+
+.section-hint {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-sm, 24rpx);
+  font-weight: 400;
+}
+
+// ---- 图片选择区 ----
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gb-space-sm, 16rpx);
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: var(--gb-radius-md, 16rpx);
+  overflow: hidden;
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.image-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gb-bg-mask, rgba(0, 0, 0, 0.5));
+
+  &--uploading,
+  &--fail {
+    gap: 8rpx;
+  }
+}
+
+.image-status-text {
+  color: var(--gb-text-inverse, @text-inverse);
+  font-size: var(--gb-font-xs, 20rpx);
+}
+
+.image-delete {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: var(--gb-radius-round, 50%);
+  background-color: var(--gb-bg-mask, rgba(0, 0, 0, 0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-add {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: var(--gb-radius-md, 16rpx);
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  .themed(border, --gb-border-color, 1rpx dashed @border-color);
+  border: 2rpx dashed var(--gb-border-color, @border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.image-add-text {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-xs, 20rpx);
+}
+
+.image-tip {
+  margin-top: var(--gb-space-sm, 16rpx);
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-sm, 24rpx);
+}
+
+// ---- 标题输入 ----
+.title-input-wrap {
+  display: flex;
+  align-items: center;
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  border-radius: var(--gb-radius-md, 16rpx);
+  padding: 0 var(--gb-space-md, 24rpx);
+  border: 1rpx solid var(--gb-border-color, @border-color);
+}
+
+.title-input {
+  flex: 1;
+  padding: var(--gb-space-md, 24rpx) 0;
+  .themed(color, --gb-text-primary, @text-primary);
+  font-size: var(--gb-font-md, 28rpx);
+}
+
+.title-input-placeholder {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+}
+
+.title-count {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-sm, 24rpx);
+  margin-left: var(--gb-space-sm, 16rpx);
+}
+
+// ---- 分组选择 ----
+.group-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gb-space-sm, 16rpx);
+}
+
+.group-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: var(--gb-radius-round, 50%);
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  .themed(border, --gb-border-color, 1rpx solid @border-color);
+  border: 1rpx solid var(--gb-border-color, @border-color);
+  transition: all 0.2s ease;
+
+  &--selected {
+    .themed(background-color, --gb-brand, @brand);
+    .themed(border-color, --gb-brand, @brand);
+    border-color: var(--gb-brand, @brand);
+  }
+}
+
+.group-name {
+  .themed(color, --gb-text-primary, @text-primary);
+  font-size: var(--gb-font-sm, 24rpx);
+
+  .group-item--selected & {
+    color: var(--gb-text-inverse, @text-inverse);
+  }
+}
+
+.group-check {
+  margin-left: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-empty {
+  padding: 16rpx 0;
+}
+
+.group-empty-text {
+  .themed(color, --gb-text-placeholder, @text-placeholder);
+  font-size: var(--gb-font-sm, 24rpx);
+}
+
+.group-clear {
+  margin-top: var(--gb-space-sm, 16rpx);
+}
+
+.group-clear-text {
+  .themed(color, --gb-brand, @brand);
+  font-size: var(--gb-font-sm, 24rpx);
+}
+
+// ---- 发布按钮 ----
+.submit-area {
+  margin-top: var(--gb-space-xl, 48rpx);
+  padding-top: var(--gb-space-lg, 32rpx);
+}

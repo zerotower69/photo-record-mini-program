@@ -1,1 +1,124 @@
-<view class="page"><text>publish</text></view>
+<!-- ======================================== -->
+<!-- publish - 发布图片集页面                       -->
+<!-- 图片选择区 + 标题输入 + 标签选择 + 分组选择 + 发布按钮 -->
+<!-- ======================================== -->
+
+<view class="page">
+  <view class="publish-form">
+    <!-- 图片选择区 -->
+    <view class="section">
+      <view class="section-title">
+        <text>选择图片</text>
+        <text class="section-count">({{images.length}}/9)</text>
+      </view>
+      <view class="image-grid">
+        <!-- 已选图片预览 -->
+        <block wx:for="{{images}}" wx:key="index">
+          <view class="image-item">
+            <image class="image-preview" src="{{item.tempFileURL}}" mode="aspectFill" />
+            <!-- 上传状态 -->
+            <view wx:if="{{item.uploadStatus === 'uploading'}}" class="image-status image-status--uploading">
+              <t-icon name="loading" size="36rpx" color="#fff" />
+            </view>
+            <view wx:elif="{{item.uploadStatus === 'fail'}}" class="image-status image-status--fail" data-index="{{index}}" catchtap="onRetryUpload">
+              <t-icon name="refresh" size="36rpx" color="#fff" />
+              <text class="image-status-text">重试</text>
+            </view>
+            <!-- 删除按钮 -->
+            <view class="image-delete" data-index="{{index}}" catchtap="onDeleteImage">
+              <t-icon name="close" size="28rpx" color="#fff" />
+            </view>
+          </view>
+        </block>
+
+        <!-- 添加按钮 -->
+        <view wx:if="{{images.length < 9}}" class="image-add" bindtap="onChooseImage">
+          <t-icon name="add" size="48rpx" color="var(--gb-text-placeholder, #999999)" />
+          <text class="image-add-text">添加图片</text>
+        </view>
+      </view>
+      <view wx:if="{{images.length === 0}}" class="image-tip">
+        <text>请选择 1-9 张图片</text>
+      </view>
+    </view>
+
+    <!-- 标题输入 -->
+    <view class="section">
+      <view class="section-title">
+        <text>标题</text>
+        <text class="section-required">*</text>
+      </view>
+      <view class="title-input-wrap">
+        <input
+          class="title-input"
+          placeholder="请输入图片集标题"
+          placeholder-class="title-input-placeholder"
+          value="{{title}}"
+          bindinput="onTitleInput"
+          maxlength="50"
+        />
+        <text class="title-count">{{title.length}}/50</text>
+      </view>
+    </view>
+
+    <!-- 标签选择 -->
+    <view class="section">
+      <view class="section-title">
+        <text>标签</text>
+        <text class="section-hint">（可选，可多选）</text>
+      </view>
+      <tag-selector
+        selectedIds="{{tagIds}}"
+        bind:change="onTagChange"
+      />
+    </view>
+
+    <!-- 分组选择 -->
+    <view class="section">
+      <view class="section-title">
+        <text>分组</text>
+        <text class="section-hint">（可选，单选）</text>
+      </view>
+
+      <view wx:if="{{groups.length > 0}}" class="group-list">
+        <block wx:for="{{groups}}" wx:key="_id">
+          <view
+            class="group-item {{groupId === item._id ? 'group-item--selected' : ''}}"
+            data-id="{{item._id}}"
+            bindtap="onSelectGroup"
+          >
+            <text class="group-name">{{item.name}}</text>
+            <view wx:if="{{groupId === item._id}}" class="group-check">
+              <t-icon name="check" size="24rpx" color="#fff" />
+            </view>
+          </view>
+        </block>
+      </view>
+      <view wx:else class="group-empty">
+        <text class="group-empty-text">暂无分组</text>
+      </view>
+
+      <!-- 清除分组选择 -->
+      <view wx:if="{{groupId}}" class="group-clear" bindtap="onClearGroup">
+        <text class="group-clear-text">清除分组选择</text>
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="submit-area">
+      <t-button
+        theme="primary"
+        size="large"
+        block
+        loading="{{isSubmitting}}"
+        disabled="{{isSubmitting || images.length === 0}}"
+        bind:tap="onSubmit"
+      >
+        {{isSubmitting ? '发布中...' : '发布'}}
+      </t-button>
+    </view>
+  </view>
+
+  <!-- Toast -->
+  <t-toast id="t-toast" />
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "publishCollection",
+  "version": "1.0.0",
+  "description": "发布图片集：参数校验、查询冗余字段、写入数据库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

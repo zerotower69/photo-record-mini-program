@@ -1,0 +1,56 @@
+<!-- ======================================== -->
+<!-- tag-selector - 标签选择器组件                   -->
+<!-- 标签列表 + 多选 + 新建输入                      -->
+<!-- ======================================== -->
+
+<view class="tag-selector">
+  <!-- 标签列表 -->
+  <view class="tag-list">
+    <block wx:for="{{tags}}" wx:key="_id">
+      <view
+        class="tag-item {{utils.isSelected(selectedIds, item._id) ? 'tag-item--selected' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="onToggleTag"
+      >
+        <text class="tag-name">{{item.name}}</text>
+        <view wx:if="{{utils.isSelected(selectedIds, item._id)}}" class="tag-check">
+          <t-icon name="check" size="24rpx" color="#fff" />
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:if="{{tags.length === 0 && !showInput}}" class="tag-empty">
+      <text class="tag-empty-text">暂无标签，点击下方按钮新建</text>
+    </view>
+  </view>
+
+  <!-- 新建标签输入 -->
+  <view class="create-area">
+    <view wx:if="{{showInput}}" class="create-input-wrap">
+      <input
+        class="create-input"
+        placeholder="输入新标签名称"
+        placeholder-class="create-input-placeholder"
+        value="{{newTagName}}"
+        bindinput="onInputChange"
+        bindconfirm="onCreateTag"
+        focus="{{showInput}}"
+        maxlength="20"
+      />
+      <view class="create-actions">
+        <view class="create-btn create-btn--confirm" bindtap="onCreateTag">
+          <text>添加</text>
+        </view>
+        <view class="create-btn create-btn--cancel" bindtap="onCancelInput">
+          <text>取消</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="show-input-btn" bindtap="onShowInput">
+      <t-icon name="add" size="28rpx" color="var(--gb-brand, #5CB8A5)" />
+      <text class="show-input-btn-text">新建标签</text>
+    </view>
+  </view>
+</view>
