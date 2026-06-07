@@ -38,9 +38,10 @@ Page({
       this.loadStory(storyId);
     }
 
-    if (collectionId) {
-      this.loadCollectionImages(collectionId);
-    }
+    // TODO: AI 功能临时注释，恢复时取消注释
+    // if (collectionId) {
+    //   this.loadCollectionImages(collectionId);
+    // }
   },
 
   /**
@@ -74,6 +75,8 @@ Page({
   /**
    * 加载图片集的图片（用于 AI 功能）
    */
+  // TODO: AI 功能临时注释
+  /*
   async loadCollectionImages(collectionId) {
     try {
       const db = wx.cloud.database();
@@ -81,7 +84,6 @@ Page({
       const collection = res.data;
 
       if (collection && collection.images) {
-        // 转换 fileID 为临时 URL
         const images = collection.images || [];
         const fileIDs = images
           .filter((img) => img.fileID && img.fileID.startsWith('cloud://'))
@@ -114,6 +116,7 @@ Page({
       console.error('加载图片集失败:', error);
     }
   },
+  */
 
   // ---- 表单输入 ----
 
@@ -131,13 +134,12 @@ Page({
 
   // ---- AI 功能 ----
 
+  // TODO: AI 功能临时注释，恢复时取消下面所有注释
+  /*
   onAiPromptChange(e) {
     this.setData({ aiPrompt: e.detail.value });
   },
 
-  /**
-   * 选择/取消选择 AI 参考图片
-   */
   onSelectImage(e) {
     const { index } = e.currentTarget.dataset;
     const { selectedImageIndexes } = this.data;
@@ -152,9 +154,6 @@ Page({
     this.setData({ selectedImageIndexes: [...selectedImageIndexes] });
   },
 
-  /**
-   * AI 生成
-   */
   async onAiGenerate() {
     const { aiPrompt, selectedImageIndexes, collectionImages } = this.data;
 
@@ -166,7 +165,6 @@ Page({
     this.setData({ aiGenerating: true });
 
     try {
-      // 获取选中的图片 fileID
       const imageFileIDs = selectedImageIndexes.map((idx) => {
         const img = collectionImages[idx];
         return img ? img.fileID : null;
@@ -188,7 +186,6 @@ Page({
         return;
       }
 
-      // 将生成内容填充到正文
       const generatedContent = data.content || '';
       const newContent = this.data.content
         ? this.data.content + '\n\n' + generatedContent
@@ -207,6 +204,7 @@ Page({
       this.setData({ aiGenerating: false });
     }
   },
+  */
 
   // ---- 保存 ----
 

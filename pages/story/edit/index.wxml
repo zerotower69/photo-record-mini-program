@@ -27,57 +27,16 @@
     />
   </view>
 
-  <!-- AI 功能区 -->
+  <!-- AI 功能区 - 临时注释 -->
+  <!--
   <view class="ai-section">
     <view class="ai-section__header">
       <t-icon name="lightbulb" size="36rpx" />
       <text class="ai-section__title">AI 辅助创作</text>
     </view>
-
-    <!-- 图片选择 -->
-    <view class="ai-section__images" wx:if="{{collectionImages.length > 0}}">
-      <text class="ai-section__label">选择参考图片（可多选）</text>
-      <scroll-view scroll-x class="image-picker">
-        <view
-          wx:for="{{collectionImages}}"
-          wx:key="index"
-          class="image-picker__item {{selectedImageIndexes.indexOf(index) > -1 ? 'image-picker__item--selected' : ''}}"
-          data-index="{{index}}"
-          bind:tap="onSelectImage"
-        >
-          <image
-            src="{{item.tempFileURL || item.fileID}}"
-            mode="aspectFill"
-            class="image-picker__img"
-          />
-          <view wx:if="{{selectedImageIndexes.indexOf(index) > -1}}" class="image-picker__check">
-            <t-icon name="check" size="24rpx" />
-          </view>
-        </view>
-      </scroll-view>
-    </view>
-
-    <!-- Prompt 输入 -->
-    <view class="ai-section__prompt">
-      <t-textarea
-        value="{{aiPrompt}}"
-        placeholder="输入提示词，如：请根据这些图片写一段浪漫的故事"
-        maxlength="{{200}}"
-        autosize
-        bind:change="onAiPromptChange"
-      />
-    </view>
-
-    <!-- 生成按钮 -->
-    <t-button
-      theme="light"
-      icon="lightbulb"
-      size="medium"
-      loading="{{aiGenerating}}"
-      disabled="{{aiGenerating || !aiPrompt}}"
-      bind:tap="onAiGenerate"
-    >{{aiGenerating ? '生成中...' : 'AI 生成'}}</t-button>
+    ...
   </view>
+  -->
 
   <!-- 设为简介 -->
   <view class="form-section form-section--inline">
