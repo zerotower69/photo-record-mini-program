@@ -1,0 +1,9 @@
+{
+  "name": "deleteCollection",
+  "version": "1.0.0",
+  "description": "删除图片集及其关联故事和云存储图片",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

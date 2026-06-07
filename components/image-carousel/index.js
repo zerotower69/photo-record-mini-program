@@ -1,6 +1,7 @@
 // ========================================
 // image-carousel - 全宽图片走马灯组件
 // 单图静默展示 / 多图 swiper 轮播
+// tap → 预览大图
 // ========================================
 
 Component({
@@ -26,5 +27,28 @@ Component({
     },
   },
 
-  data: {},
+  data: {
+    current: 0,
+  },
+
+  methods: {
+    /** 点击图片 — 预览大图 */
+    onImageTap() {
+      const { images, current } = this.data;
+      if (!images || images.length === 0) return;
+
+      const urls = images.map((img) => img.tempFileURL || img.fileID).filter(Boolean);
+      if (urls.length === 0) return;
+
+      wx.previewImage({
+        urls,
+        current: urls[current] || urls[0],
+      });
+    },
+
+    /** 记录 swiper 当前页 */
+    onSwiperChange(e) {
+      this.setData({ current: e.detail.current });
+    },
+  },
 });

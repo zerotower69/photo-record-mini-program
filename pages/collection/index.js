@@ -1,6 +1,6 @@
 // ========================================
 // pages/collection - 图片集详情页
-// 加载详情数据、故事列表渲染
+// 加载详情数据、故事列表渲染、浮动按钮组（编辑/新增/删除）
 // ========================================
 
 Page({
@@ -12,6 +12,12 @@ Page({
 
     // 加载状态
     loading: true,
+
+    // FAB 状态
+    fabExpanded: false,
+
+    // 删除确认
+    showDeleteDialog: false,
   },
 
   onLoad(options) {
@@ -27,8 +33,9 @@ Page({
   },
 
   onShow() {
-    // 每次显示时刷新（从编辑器返回时数据可能已更新）
-    if (this.data.collectionId && !this.data.loading) {
+    // 从编辑/新增页面返回时才刷新
+    if (this._needRefresh) {
+      this._needRefresh = false;
       this.loadDetail();
     }
   },
@@ -104,13 +111,73 @@ Page({
     }
   },
 
-  /**
-   * 新增故事
-   */
+  // ========================================
+  // FAB 浮动按钮组
+  // ========================================
+
+  /** 切换展开/收起 */
+  onFabToggle() {
+    this.setData({ fabExpanded: !this.data.fabExpanded });
+  },
+
+  /** 编辑图片集 → 跳转发布页（编辑模式） */
+  onEditCollection() {
+    this.setData({ fabExpanded: false });
+    this._needRefresh = true;
+    const { collectionId } = this.data;
+    wx.navigateTo({
+      url: `/pages/publish/index?mode=edit&id=${collectionId}`,
+    });
+  },
+
+  /** 新增故事 */
   onAddStory() {
+    this.setData({ fabExpanded: false });
+    this._needRefresh = true;
     const { collectionId } = this.data;
     wx.navigateTo({
       url: `/pages/story/edit/index?collectionId=${collectionId}`,
     });
+  },
+
+  /** 删除图片集 — 弹出确认对话框 */
+  onDeleteCollection() {
+    this.setData({ fabExpanded: false, showDeleteDialog: true });
+  },
+
+  /** 确认删除 */
+  async onConfirmDelete() {
+    this.setData({ showDeleteDialog: false });
+
+    const { collectionId } = this.data;
+    wx.showLoading({ title: '删除中...' });
+
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'deleteCollection',
+        data: { collectionId },
+      });
+
+      const { code, msg } = res.result;
+
+      if (code === 0) {
+        wx.showToast({ title: '已删除', icon: 'success' });
+        setTimeout(() => {
+          wx.navigateBack();
+        }, 1500);
+      } else {
+        wx.hideLoading();
+        wx.showToast({ title: msg || '删除失败', icon: 'none' });
+      }
+    } catch (err) {
+      console.error('删除失败:', err);
+      wx.hideLoading();
+      wx.showToast({ title: '删除失败，请重试', icon: 'none' });
+    }
+  },
+
+  /** 取消删除 */
+  onCancelDelete() {
+    this.setData({ showDeleteDialog: false });
   },
 });

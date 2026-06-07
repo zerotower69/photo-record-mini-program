@@ -1,6 +1,6 @@
 <!-- ========================================
   pages/collection - 图片集详情页
-  走马灯 + 标题 + 标签 + 分组 + 故事列表 + 新增按钮
+  走马灯 + 标题 + 标签 + 分组 + 故事列表 + 可展开浮动按钮组
   ======================================== -->
 <view class="page">
   <!-- 加载中 -->
@@ -66,10 +66,49 @@
     </view>
   </block>
 
-  <!-- 新增故事悬浮按钮 -->
-  <t-fab
-    icon="add"
-    text="新增故事"
-    bind:click="onAddStory"
+  <!-- 可展开浮动按钮组 -->
+  <view class="fab-group">
+    <!-- 子按钮（从下往上排列） -->
+    <view class="fab-sub-items {{fabExpanded ? 'fab-sub-items--show' : ''}}">
+      <!-- 编辑图片集 -->
+      <view class="fab-sub-item" bind:tap="onEditCollection">
+        <view class="fab-sub-item__label">编辑</view>
+        <view class="fab-sub-item__btn fab-sub-item__btn--edit">
+          <t-icon name="edit" size="40rpx" color="#fff" />
+        </view>
+      </view>
+
+      <!-- 新增故事 -->
+      <view class="fab-sub-item" bind:tap="onAddStory">
+        <view class="fab-sub-item__label">新增故事</view>
+        <view class="fab-sub-item__btn fab-sub-item__btn--add">
+          <t-icon name="add" size="40rpx" color="#fff" />
+        </view>
+      </view>
+
+      <!-- 删除图片集 -->
+      <view class="fab-sub-item" bind:tap="onDeleteCollection">
+        <view class="fab-sub-item__label">删除</view>
+        <view class="fab-sub-item__btn fab-sub-item__btn--delete">
+          <t-icon name="delete" size="40rpx" color="#fff" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 主按钮（展开/收起） -->
+    <view class="fab-main {{fabExpanded ? 'fab-main--expanded' : ''}}" bind:tap="onFabToggle">
+      <t-icon name="{{fabExpanded ? 'close' : 'add'}}" size="48rpx" color="#fff" />
+    </view>
+  </view>
+
+  <!-- 删除确认对话框 -->
+  <t-dialog
+    visible="{{showDeleteDialog}}"
+    title="删除图片集"
+    content="确定要删除该图片集吗？关联的故事和图片也将一并删除，此操作不可撤销。"
+    confirm-btn="确定删除"
+    cancel-btn="取消"
+    bind:confirm="onConfirmDelete"
+    bind:cancel="onCancelDelete"
   />
 </view>

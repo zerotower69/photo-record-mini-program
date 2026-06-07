@@ -5,7 +5,7 @@
 // ========================================
 
 .page {
-  padding-bottom: 120rpx;
+  padding-bottom: 200rpx;
 }
 
 // 加载中
@@ -74,5 +74,110 @@
   &__count {
     font-size: var(--gb-font-sm, 24rpx);
     .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+}
+
+// ========================================
+// 可展开浮动按钮组
+// ========================================
+
+.fab-group {
+  position: fixed;
+  right: 32rpx;
+  bottom: 200rpx;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+// 子按钮容器
+.fab-sub-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  opacity: 0;
+  transform: translateY(20rpx);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &--show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+// 单个子按钮（label + btn 横向排列）
+.fab-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-direction: row-reverse; // label 在左，btn 在右
+
+  &__label {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-primary, @text-primary);
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 8rpx 20rpx;
+    border-radius: var(--gb-radius-sm, 8rpx);
+    white-space: nowrap;
+  }
+
+  &__btn {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: var(--gb-radius-round, 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .themed(box-shadow, --gb-shadow-float, 0 8rpx 24rpx rgba(92, 184, 165, 0.12));
+    transition: transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    // 编辑
+    &--edit {
+      .themed(background-color, --gb-brand, @brand);
+    }
+
+    // 新增故事
+    &--add {
+      .themed(background-color, --gb-brand, @brand);
+    }
+
+    // 删除
+    &--delete {
+      background-color: var(--gb-error, #E34D59);
+    }
+  }
+}
+
+// 主按钮
+.fab-main {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--gb-radius-round, 50%);
+  .themed(background-color, --gb-brand, @brand);
+  .themed(box-shadow, --gb-shadow-float, 0 8rpx 24rpx rgba(92, 184, 165, 0.12));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+  z-index: 201;
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &--expanded {
+    transform: rotate(45deg);
+    background-color: var(--gb-text-secondary, #666);
   }
 }

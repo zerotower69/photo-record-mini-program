@@ -1,7 +1,7 @@
 {
   "name": "updateCollection",
   "version": "1.0.0",
-  "description": "更新图片集：更新标题/标签/分组，同步冗余字段",
+  "description": "更新图片集：更新标题/标签/分组/图片，同步冗余字段，清理旧云存储文件",
   "main": "index.js",
   "dependencies": {
     "wx-server-sdk": "~2.6.3"

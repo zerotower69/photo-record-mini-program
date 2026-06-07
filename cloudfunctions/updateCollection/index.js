@@ -1,6 +1,7 @@
 // ========================================
 // 云函数 - updateCollection
-// 更新图片集：更新 title/tagIds/groupId，同步冗余字段
+// 更新图片集：更新 title/tagIds/groupId/images，同步冗余字段
+// 支持删除不再使用的云存储文件
 // 返回格式: { code: number, msg: string, data: any }
 // ========================================
 
@@ -12,10 +13,12 @@ const db = cloud.database();
 /**
  * 更新图片集
  * @param {Object} event
- * @param {string} event.collectionId - 图片集 ID（必填）
- * @param {string} [event.title]      - 新标题
- * @param {string[]} [event.tagIds]   - 新标签 ID 数组
- * @param {string} [event.groupId]    - 新分组 ID
+ * @param {string} event.collectionId  - 图片集 ID（必填）
+ * @param {string} [event.title]       - 新标题
+ * @param {string[]} [event.tagIds]    - 新标签 ID 数组
+ * @param {string} [event.groupId]     - 新分组 ID
+ * @param {Object[]} [event.images]    - 新图片数组 [{ fileID, width, height }]
+ * @param {string[]} [event.deletedFileIDs] - 需要从云存储删除的旧 fileID 列表
  * @returns {Object} { code, msg, data }
  */
 exports.main = async (event, context) => {
@@ -25,6 +28,8 @@ exports.main = async (event, context) => {
     title,
     tagIds,
     groupId,
+    images,
+    deletedFileIDs,
   } = event;
 
   // ---- 参数校验 ----
@@ -104,6 +109,25 @@ exports.main = async (event, context) => {
       hasUpdate = true;
     }
 
+    // ---- 更新图片 ----
+    if (images !== undefined) {
+      if (!Array.isArray(images) || images.length === 0) {
+        return { code: 1, msg: '至少需要一张图片', data: null };
+      }
+      if (images.length > 9) {
+        return { code: 1, msg: '最多支持 9 张图片', data: null };
+      }
+      // 校验每张图片数据格式
+      for (let i = 0; i < images.length; i++) {
+        const img = images[i];
+        if (!img || typeof img !== 'object' || !img.fileID) {
+          return { code: 1, msg: `第 ${i + 1} 张图片数据不完整`, data: null };
+        }
+      }
+      updateData.images = images;
+      hasUpdate = true;
+    }
+
     if (!hasUpdate) {
       return { code: 1, msg: '没有需要更新的字段', data: null };
     }
@@ -113,6 +137,16 @@ exports.main = async (event, context) => {
     await db.collection('image_collections').doc(collectionId).update({
       data: updateData,
     });
+
+    // ---- 删除不再使用的云存储文件 ----
+    if (deletedFileIDs && deletedFileIDs.length > 0) {
+      try {
+        await cloud.deleteFile({ fileList: deletedFileIDs });
+      } catch (e) {
+        // 删除云存储文件失败不阻塞主流程
+        console.warn('删除云存储文件失败（非致命）:', e);
+      }
+    }
 
     return {
       code: 0,

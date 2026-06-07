@@ -2,6 +2,7 @@
 
 // ========================================
 // fab-button - 悬浮发布按钮样式
+// pill 形状：icon + "发布" 文字
 // ========================================
 
 .fab-button {
@@ -10,20 +11,25 @@
   right: 32rpx;
   z-index: 100;
 
-  width: 96rpx;
-  height: 96rpx;
-  border-radius: var(--gb-radius-round, 50%);
-  .themed(background-color, --gb-brand, @brand);
-  .themed(box-shadow, --gb-shadow-float, 0 8rpx 24rpx rgba(92, 184, 165, 0.12));
-
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12rpx;
+  padding: 20rpx 36rpx;
+  border-radius: 56rpx;
+  .themed(background-color, --gb-brand, @brand);
+  .themed(box-shadow, --gb-shadow-float, 0 8rpx 24rpx rgba(92, 184, 165, 0.12));
 
   transition: transform 0.2s ease, opacity 0.2s ease;
 
   &:active {
-    transform: scale(0.92);
+    transform: scale(0.94);
     opacity: 0.9;
+  }
+
+  &__text {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
   }
 }

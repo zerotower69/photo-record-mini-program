@@ -1,7 +1,8 @@
 <!-- ========================================
   fab-button - 悬浮发布按钮
-  固定右下角，点击跳转发布页
+  固定右下角，icon + "发布" 文字，点击跳转发布页
   ======================================== -->
 <view class="fab-button" bind:tap="onTap">
-  <t-icon name="add" size="48rpx" color="#FFFFFF" />
+  <t-icon name="add" size="40rpx" color="#FFFFFF" />
+  <text class="fab-button__text">发布</text>
 </view>
