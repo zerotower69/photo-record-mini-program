@@ -70,6 +70,9 @@
             wx:key="_id"
             collection="{{item}}"
             columnWidth="{{columnWidth}}"
+            showCarousel="{{swiperSettings.showCarousel}}"
+            carouselAutoplay="{{swiperSettings.autoplay}}"
+            carouselInterval="{{swiperSettings.interval}}"
           />
         </view>
         <!-- 右列 -->
@@ -79,6 +82,9 @@
             wx:key="_id"
             collection="{{item}}"
             columnWidth="{{columnWidth}}"
+            showCarousel="{{swiperSettings.showCarousel}}"
+            carouselAutoplay="{{swiperSettings.autoplay}}"
+            carouselInterval="{{swiperSettings.interval}}"
           />
         </view>
       </view>

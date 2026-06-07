@@ -29,6 +29,21 @@ Component({
       type: Number,
       value: 360,
     },
+    /** 是否显示多图走马灯（false 时多图也显示静图） */
+    showCarousel: {
+      type: Boolean,
+      value: true,
+    },
+    /** 走马灯是否自动播放 */
+    carouselAutoplay: {
+      type: Boolean,
+      value: true,
+    },
+    /** 自动播放间隔（毫秒） */
+    carouselInterval: {
+      type: Number,
+      value: 3000,
+    },
   },
 
   data: {

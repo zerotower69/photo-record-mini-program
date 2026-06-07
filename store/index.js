@@ -1,37 +1,58 @@
 // ========================================
 // 全局 Store - 跨页面状态同步
-// 管理 homeTabs 状态，Storage 持久化
+// 管理 homeTabs / swiperSettings 状态，Storage 持久化
 // ========================================
 
-const STORAGE_KEY = 'gb-home-tabs'
+const TABS_KEY = 'gb-home-tabs'
+const SWIPER_KEY = 'gb-swiper-settings'
 
 // 核心状态（延迟初始化，避免模块 import 时调用 wx API）
 let _state = null
 
 function getState() {
   if (_state) return _state
-  _state = loadFromStorage() || {
+  _state = loadAll() || {
     homeTabs: [{ type: 'all' }],
     homeTabsConfigured: false,
+    swiperSettings: {
+      showCarousel: true,
+      autoplay: true,
+      interval: 3000,
+    },
   }
   return _state
 }
 
-function loadFromStorage() {
+function loadAll() {
   try {
-    const raw = wx.getStorageSync(STORAGE_KEY)
-    if (raw && raw.homeTabs) return raw
+    const tabs = wx.getStorageSync(TABS_KEY)
+    const swiper = wx.getStorageSync(SWIPER_KEY)
+    if (!tabs && !swiper) return null
+    return {
+      homeTabs: (tabs && tabs.homeTabs) ? tabs.homeTabs : [{ type: 'all' }],
+      homeTabsConfigured: (tabs && tabs.homeTabsConfigured) || false,
+      swiperSettings: (swiper && typeof swiper === 'object')
+        ? { showCarousel: swiper.showCarousel ?? true, autoplay: swiper.autoplay ?? true, interval: swiper.interval ?? 3000 }
+        : { showCarousel: true, autoplay: true, interval: 3000 },
+    }
   } catch (e) { /* ignore */ }
   return null
 }
 
-function persist() {
+function persistTabs() {
   const s = getState()
   try {
-    wx.setStorageSync(STORAGE_KEY, {
+    wx.setStorageSync(TABS_KEY, {
       homeTabs: s.homeTabs,
       homeTabsConfigured: s.homeTabsConfigured,
     })
+  } catch (e) { /* ignore */ }
+}
+
+function persistSwiper() {
+  const s = getState()
+  try {
+    wx.setStorageSync(SWIPER_KEY, s.swiperSettings)
   } catch (e) { /* ignore */ }
 }
 
@@ -48,6 +69,9 @@ export default {
     if (view.data.homeTabs !== s.homeTabs) {
       view.setData({ homeTabs: s.homeTabs })
     }
+    if (view.data.swiperSettings !== s.swiperSettings) {
+      view.setData({ swiperSettings: s.swiperSettings })
+    }
   },
 
   unbind(view) {
@@ -55,15 +79,22 @@ export default {
     if (idx >= 0) views.splice(idx, 1)
   },
 
+  /** 持久化全部状态并同步 views */
   commit() {
     const s = getState()
-    persist()
+    persistTabs()
+    persistSwiper()
     views.forEach((view) => {
       if (view.data.homeTabs !== s.homeTabs) {
         view.setData({ homeTabs: s.homeTabs })
       }
+      if (view.data.swiperSettings !== s.swiperSettings) {
+        view.setData({ swiperSettings: s.swiperSettings })
+      }
     })
   },
+
+  // ---------- homeTabs ----------
 
   setHomeTabs(tabs) {
     const s = getState()
@@ -79,5 +110,13 @@ export default {
         view.setData({ activeHomeTabIndex: index })
       }
     })
+  },
+
+  // ---------- swiperSettings ----------
+
+  setSwiperSettings(partial) {
+    const s = getState()
+    s.swiperSettings = { ...s.swiperSettings, ...partial }
+    this.commit()
   },
 }

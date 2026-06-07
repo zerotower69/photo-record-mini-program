@@ -4,6 +4,7 @@
     "t-cell-group": "tdesign-miniprogram/cell-group/cell-group",
     "t-cell": "tdesign-miniprogram/cell/cell",
     "t-switch": "tdesign-miniprogram/switch/switch",
+    "t-input": "tdesign-miniprogram/input/input",
     "tab-config": "../tab-config/index"
   }
 }

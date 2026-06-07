@@ -21,10 +21,10 @@
   <!-- 多图 swiper 模式 -->
   <!-- 注意：不绑定 current prop，让 swiper 自己管理内部状态，避免 setData 导致的指示器闪烁 -->
   <swiper
-    wx:elif="{{images.length > 1}}"
+    wx:elif="{{showCarousel && images.length > 1}}"
     class="waterfall-card__swiper"
-    autoplay="{{true}}"
-    interval="{{3000}}"
+    autoplay="{{carouselAutoplay}}"
+    interval="{{carouselInterval}}"
     circular="{{true}}"
     style="height: {{imageHeight}}rpx;"
     indicator-dots="{{true}}"
@@ -41,6 +41,16 @@
       />
     </swiper-item>
   </swiper>
+
+  <!-- 多图但关闭走马灯 — 显示首图 + 数量徽章 -->
+  <view wx:elif="{{!showCarousel && images.length > 1}}" class="waterfall-card__image-wrap" catch:tap="onImageTap">
+    <image
+      class="waterfall-card__image"
+      src="{{images[0].tempFileURL || images[0].fileID}}"
+      mode="widthFix"
+    />
+    <view class="waterfall-card__image-count">{{images.length}}图</view>
+  </view>
 
   <!-- Info bar -->
   <view class="waterfall-card__info">

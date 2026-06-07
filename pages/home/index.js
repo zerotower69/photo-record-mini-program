@@ -45,6 +45,13 @@ Page({
     // 骨架屏
     skeletonLeft: [],
     skeletonRight: [],
+
+    // 轮播图设置（来自 store）
+    swiperSettings: {
+      showCarousel: true,
+      autoplay: true,
+      interval: 3000,
+    },
   },
 
   onLoad() {
@@ -56,13 +63,18 @@ Page({
     this.initTabs()
     this.loadData()
     this.loadTags()
+
+    // 绑定 store 以同步首页 tabs + 轮播设置
+    store.bind(this)
+    this.syncSwiperSettings()
   },
 
   onShow() {
-    // 从其他页面返回时同步 tabs 并刷新数据
+    // 从其他页面返回时同步 tabs、轮播设置并刷新数据
     if (store.data.homeTabs) {
       this.setData({ homeTabs: store.data.homeTabs })
     }
+    this.syncSwiperSettings()
     // 非首次进入时刷新
     if (this._loaded) {
       this.setData({ pageNum: 1, leftItems: [], rightItems: [], loading: true })
@@ -70,6 +82,20 @@ Page({
       this.loadData()
     }
     this._loaded = true
+  },
+
+  onUnload() {
+    store.unbind(this)
+  },
+
+  /**
+   * 从 store 同步轮播设置到页面 data
+   */
+  syncSwiperSettings() {
+    const s = store.data.swiperSettings
+    if (s) {
+      this.setData({ swiperSettings: s })
+    }
   },
 
   /**

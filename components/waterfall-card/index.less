@@ -21,12 +21,25 @@
   &__image-wrap {
     width: 100%;
     overflow: hidden;
+    position: relative;
   }
 
   &__image {
     width: 100%;
     display: block;
     background-color: #F0F4F2;
+  }
+
+  &__image-count {
+    position: absolute;
+    bottom: 12rpx;
+    right: 12rpx;
+    padding: 4rpx 12rpx;
+    border-radius: var(--gb-radius-sm, 8rpx);
+    font-size: var(--gb-font-xs, 20rpx);
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.45);
+    line-height: 1.4;
   }
 
   // Swiper 区域
