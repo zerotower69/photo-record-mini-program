@@ -23,11 +23,15 @@
   .themed(background-color, --gb-bg-secondary, @bg-secondary);
   border-radius: var(--gb-radius-lg, 24rpx) var(--gb-radius-lg, 24rpx) 0 0;
   padding: 0 0 env(safe-area-inset-bottom);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
 
   &__header {
     .flex-between();
     padding: var(--gb-space-lg, 32rpx);
     border-bottom: 1rpx solid var(--gb-border-color, @border-color);
+    flex-shrink: 0;
   }
 
   &__title {
@@ -42,13 +46,15 @@
   }
 
   &__list {
-    max-height: 400rpx;
+    flex: 1;
     overflow-y: auto;
+    min-height: 0;
   }
 
   &__create {
     padding: var(--gb-space-md, 24rpx) var(--gb-space-lg, 32rpx);
     border-top: 1rpx solid var(--gb-border-color, @border-color);
+    flex-shrink: 0;
   }
 
   &__create-form {
