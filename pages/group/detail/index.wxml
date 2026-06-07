@@ -1,0 +1,36 @@
+<t-navbar title="{{groupInfo.name || '分组详情'}}" left-arrow placeholder="{{true}}" />
+<view class="page group-detail-page">
+  <!-- 分组信息 -->
+  <view class="group-detail-page__info">
+    <view class="group-detail-page__name">{{groupInfo.name}}</view>
+    <view class="group-detail-page__desc" wx:if="{{groupInfo.description}}">{{groupInfo.description}}</view>
+    <view class="group-detail-page__count">共 {{totalCount}} 个图片集</view>
+  </view>
+
+  <!-- 图片集瀑布流 -->
+  <view class="group-detail-page__waterfall" wx:if="{{collections.length > 0}}">
+    <view class="waterfall-column">
+      <block wx:for="{{leftList}}" wx:key="_id">
+        <waterfall-card collection="{{item}}" />
+      </block>
+    </view>
+    <view class="waterfall-column">
+      <block wx:for="{{rightList}}" wx:key="_id">
+        <waterfall-card collection="{{item}}" />
+      </block>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:if="{{collections.length === 0 && loaded}}"
+    icon="🖼️"
+    title="暂无图片集"
+    description="该分组下还没有图片集"
+  />
+
+  <!-- 加载更多 -->
+  <view class="group-detail-page__loading" wx:if="{{loading}}">
+    <t-loading theme="circular" size="40rpx" text="加载中..." />
+  </view>
+</view>

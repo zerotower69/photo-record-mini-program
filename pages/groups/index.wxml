@@ -1,1 +1,86 @@
-<view class="page"><text>groups</text></view>
+<t-navbar title="分组管理" left-arrow placeholder="{{true}}" />
+<view class="page groups-page">
+  <!-- 新增按钮 -->
+  <view class="groups-page__header">
+    <t-button theme="primary" size="medium" icon="add" bind:tap="onAddGroup">新增分组</t-button>
+  </view>
+
+  <!-- 分组列表 -->
+  <view class="groups-page__list" wx:if="{{groups.length > 0}}">
+    <t-cell-group>
+      <t-cell
+        wx:for="{{groups}}"
+        wx:key="_id"
+        title="{{item.name}}"
+        description="{{item.description || '暂无描述'}}"
+        hover
+        arrow
+        data-id="{{item._id}}"
+        bind:click="onGoToDetail"
+      >
+        <view class="groups-page__cell-actions" slot="rightIcon">
+          <t-icon
+            name="edit"
+            size="40rpx"
+            data-index="{{index}}"
+            catch:tap="onEditGroup"
+            class="groups-page__action-icon"
+          />
+          <t-icon
+            name="delete"
+            size="40rpx"
+            data-index="{{index}}"
+            catch:tap="onDeleteGroup"
+            class="groups-page__action-icon"
+          />
+        </view>
+      </t-cell>
+    </t-cell-group>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:if="{{groups.length === 0}}"
+    icon="📁"
+    title="暂无分组"
+    description="点击上方按钮创建第一个分组吧"
+    actionText="新增分组"
+    bind:action="onAddGroup"
+  />
+
+  <!-- 新增/编辑弹窗 -->
+  <t-dialog
+    visible="{{dialogVisible}}"
+    title="{{dialogTitle}}"
+    confirm-btn="确定"
+    cancel-btn="取消"
+    bind:confirm="onDialogConfirm"
+    bind:close="onDialogClose"
+  >
+    <view class="groups-page__dialog-form" slot="content">
+      <t-input
+        value="{{inputName}}"
+        placeholder="请输入分组名称"
+        clearable
+        bind:change="onNameChange"
+      />
+      <t-textarea
+        value="{{inputDesc}}"
+        placeholder="请输入分组描述（可选）"
+        maxlength="200"
+        bind:change="onDescChange"
+      />
+    </view>
+  </t-dialog>
+
+  <!-- 删除确认弹窗 -->
+  <t-dialog
+    visible="{{deleteDialogVisible}}"
+    title="确认删除"
+    content="确定要删除分组「{{deleteTargetName}}」吗？已关联的图片集不会自动清理。"
+    confirm-btn="删除"
+    cancel-btn="取消"
+    bind:confirm="onDeleteConfirm"
+    bind:close="onDeleteDialogClose"
+  />
+</view>

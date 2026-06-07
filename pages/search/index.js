@@ -1,181 +1,68 @@
-import request from '~/api/request';
-
 Page({
   data: {
-    historyWords: [],
-    popularWords: [],
-    searchValue: '',
-    dialog: {
-      title: '确认删除当前历史记录',
-      showCancelButton: true,
-      message: '',
-    },
-    dialogShow: false,
-  },
-
-  deleteType: 0,
-  deleteIndex: '',
-
-  onShow() {
-    this.queryHistory();
-    this.queryPopular();
+    keyword: '',
+    results: [],
+    searched: false,
+    loading: false,
   },
 
   /**
-   * 查询历史记录
-   * @returns {Promise<void>}
+   * 执行搜索
    */
-  async queryHistory() {
-    request('/api/searchHistory').then((res) => {
-      const { code, data } = res;
+  async onSearch(e) {
+    const keyword = (e.detail.value || '').trim();
+    if (!keyword) return;
 
-      if (code === 200) {
-        const { historyWords = [] } = data;
-        this.setData({
-          historyWords,
-        });
-      }
-    });
-  },
+    this.setData({ keyword, loading: true });
 
-  /**
-   * 查询热门搜索
-   * @returns {Promise<void>}
-   */
-  async queryPopular() {
-    request('/api/searchPopular').then((res) => {
-      const { code, data } = res;
-
-      if (code === 200) {
-        const { popularWords = [] } = data;
-        this.setData({
-          popularWords,
-        });
-      }
-    });
-  },
-
-  setHistoryWords(searchValue) {
-    if (!searchValue) return;
-
-    const { historyWords } = this.data;
-    const index = historyWords.indexOf(searchValue);
-
-    if (index !== -1) {
-      historyWords.splice(index, 1);
-    }
-    historyWords.unshift(searchValue);
-
-    this.setData({
-      searchValue,
-      historyWords,
-    });
-    // if (searchValue) {
-    //     wx.navigateTo({
-    //         url: `/pages/goods/result/index?searchValue=${searchValue}`,
-    //     });
-    // }
-  },
-
-  /**
-   * 清空历史记录的再次确认框
-   * 后期可能需要增加一个向后端请求的接口
-   * @returns {Promise<void>}
-   */
-  confirm() {
-    const { historyWords } = this.data;
-    const { deleteType, deleteIndex } = this;
-
-    if (deleteType === 0) {
-      historyWords.splice(deleteIndex, 1);
-      this.setData({
-        historyWords,
-        dialogShow: false,
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'getCollections',
+        data: {
+          keyword,
+          pageSize: 50,
+          pageNum: 1,
+        },
       });
-    } else {
-      this.setData({ historyWords: [], dialogShow: false });
+
+      if (res.result.code === 0) {
+        const { list = [] } = res.result.data || {};
+
+        // 处理封面图
+        const results = list.map((item) => ({
+          ...item,
+          coverUrl: (item.images && item.images.length > 0) ? item.images[0] : '',
+        }));
+
+        this.setData({ results, searched: true, loading: false });
+      } else {
+        console.error('搜索失败:', res.result.msg);
+        this.setData({ searched: true, loading: false });
+      }
+    } catch (error) {
+      console.error('搜索异常:', error);
+      this.setData({ searched: true, loading: false });
     }
   },
 
   /**
-   * 取消清空历史记录
-   * @returns {Promise<void>}
+   * 清空搜索
    */
-  close() {
-    this.setData({ dialogShow: false });
-  },
-
-  /**
-   * 点击清空历史记录
-   * @returns {Promise<void>}
-   */
-  handleClearHistory() {
-    const { dialog } = this.data;
-    this.deleteType = 1;
+  onClear() {
     this.setData({
-      dialog: {
-        ...dialog,
-        message: '确认删除所有历史记录',
-      },
-      dialogShow: true,
-    });
-  },
-
-  deleteCurr(e) {
-    const { index } = e.currentTarget.dataset;
-    const { dialog } = this.data;
-    this.deleteIndex = index;
-    this.deleteType = 0;
-    this.setData({
-      dialog: {
-        ...dialog,
-        message: '确认删除当前历史记录',
-      },
-      dialogShow: true,
+      keyword: '',
+      results: [],
+      searched: false,
     });
   },
 
   /**
-   * 点击关键词跳转搜索
-   * 后期需要增加跳转和后端请求接口
-   * @returns {Promise<void>}
+   * 点击结果跳转图片集详情
    */
-  handleHistoryTap(e) {
-    const { historyWords } = this.data;
-    const { index } = e.currentTarget.dataset;
-    const searchValue = historyWords[index || 0] || '';
-
-    this.setHistoryWords(searchValue);
-  },
-
-  handlePopularTap(e) {
-    const { popularWords } = this.data;
-    const { index } = e.currentTarget.dataset;
-    const searchValue = popularWords[index || 0] || '';
-
-    this.setHistoryWords(searchValue);
-  },
-
-  /**
-   * 提交搜索框内容
-   * 后期需要增加跳转和后端请求接口
-   * @returns {Promise<void>}
-   */
-  handleSubmit(e) {
-    const { value } = e.detail;
-    if (value.length === 0) return;
-
-    this.setHistoryWords(value);
-  },
-
-  /**
-   * 点击取消回到主页
-   * @returns {Promise<void>}
-   */
-  actionHandle() {
-    this.setData({
-      searchValue: '',
-    });
-    wx.switchTab({ url: '/pages/home/index' });
+  onResultTap(e) {
+    const { id } = e.currentTarget.dataset;
+    if (id) {
+      wx.navigateTo({ url: `/pages/collection/index?id=${id}` });
+    }
   },
 });

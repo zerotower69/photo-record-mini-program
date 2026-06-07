@@ -30,6 +30,11 @@
       "pages": ["index"]
     },
     {
+      "root": "pages/group/detail",
+      "name": "group-detail",
+      "pages": ["index"]
+    },
+    {
       "root": "pages/search",
       "name": "search",
       "pages": ["index"]

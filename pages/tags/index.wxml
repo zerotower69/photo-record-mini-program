@@ -1,1 +1,67 @@
-<view class="page"><text>tags</text></view>
+<t-navbar title="标签管理" left-arrow placeholder="{{true}}" />
+<view class="page tags-page">
+  <!-- 新增按钮 -->
+  <view class="tags-page__header">
+    <t-button theme="primary" size="medium" icon="add" bind:tap="onAddTag">新增标签</t-button>
+  </view>
+
+  <!-- 标签列表 -->
+  <view class="tags-page__list" wx:if="{{tags.length > 0}}">
+    <t-cell-group>
+      <t-swipe-cell
+        wx:for="{{tags}}"
+        wx:key="_id"
+        right="{{swipeRight}}"
+      >
+        <t-cell
+          title="{{item.name}}"
+          description="关联 {{item.collectionCount || 0}} 个图片集"
+          hover
+          arrow
+          data-index="{{index}}"
+          bind:click="onEditTag"
+        />
+      </t-swipe-cell>
+    </t-cell-group>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:if="{{tags.length === 0}}"
+    icon="🏷️"
+    title="暂无标签"
+    description="点击上方按钮创建第一个标签吧"
+    actionText="新增标签"
+    bind:action="onAddTag"
+  />
+
+  <!-- 新增/编辑弹窗 -->
+  <t-dialog
+    visible="{{dialogVisible}}"
+    title="{{dialogTitle}}"
+    confirm-btn="确定"
+    cancel-btn="取消"
+    bind:confirm="onDialogConfirm"
+    bind:close="onDialogClose"
+  >
+    <view class="tags-page__dialog-input" slot="content">
+      <t-input
+        value="{{inputValue}}"
+        placeholder="请输入标签名称"
+        clearable
+        bind:change="onInputChange"
+      />
+    </view>
+  </t-dialog>
+
+  <!-- 删除确认弹窗 -->
+  <t-dialog
+    visible="{{deleteDialogVisible}}"
+    title="确认删除"
+    content="确定要删除标签「{{deleteTargetName}}」吗？已关联的图片集不会自动清理。"
+    confirm-btn="删除"
+    cancel-btn="取消"
+    bind:confirm="onDeleteConfirm"
+    bind:close="onDeleteDialogClose"
+  />
+</view>

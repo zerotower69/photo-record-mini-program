@@ -1,1 +1,28 @@
-.page { padding: 32rpx; }
+@import '/styles/theme.less';
+
+.tags-page {
+  min-height: 100vh;
+  .themed(background-color, --gb-bg-primary, @bg-primary);
+  padding: var(--gb-space-md, @space-md);
+
+  &__header {
+    padding: var(--gb-space-sm, @space-sm) 0 var(--gb-space-md, @space-md);
+  }
+
+  &__list {
+    .themed(background-color, --gb-bg-secondary, @bg-secondary);
+    border-radius: var(--gb-radius-md, 16rpx);
+    overflow: hidden;
+
+    .swipe-delete-btn {
+      background-color: @error;
+      color: @text-inverse;
+      font-size: var(--gb-font-md, @font-md);
+      padding: 0 var(--gb-space-lg, @space-lg);
+    }
+  }
+
+  &__dialog-input {
+    padding: var(--gb-space-md, @space-md) 0;
+  }
+}

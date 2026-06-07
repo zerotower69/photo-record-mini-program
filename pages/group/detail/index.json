@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "t-navbar": "tdesign-miniprogram/navbar/navbar",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "waterfall-card": "../../../components/waterfall-card/index",
+    "empty-state": "../../../components/empty-state/index",
+    "t-loading": "tdesign-miniprogram/loading/loading"
+  }
+}

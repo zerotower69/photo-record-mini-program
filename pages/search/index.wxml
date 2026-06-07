@@ -1,65 +1,52 @@
-<t-navbar title="搜索" left-arrow />
+<t-navbar title="搜索" left-arrow placeholder="{{true}}" />
 <view class="page search-page">
-  <view class="search-input">
+  <!-- 搜索框 -->
+  <view class="search-page__input">
     <t-search
-      t-class-input-container="t-class__input-container"
-      t-class-input="t-search__input"
-      value="{{searchValue}}"
-      leftIcon="search"
-      action="取消"
+      value="{{keyword}}"
+      placeholder="搜索图片集"
       shape="round"
-      placeholder="请搜索你想要的内容"
-      bind:submit="handleSubmit"
-      bind:action-click="actionHandle"
       focus
-    ></t-search>
+      bind:submit="onSearch"
+      bind:clear="onClear"
+    />
   </view>
-  <view class="search-wrap">
-    <view class="history-wrap">
-      <view class="search-header">
-        <text class="search-title">历史记录</text>
-        <t-icon name="delete" size="large" class="search-clear" bind:click="handleClearHistory" />
-      </view>
-      <view class="search-content">
-        <view
-          class="search-item"
-          hover-class="hover-history-item"
-          wx:for="{{historyWords}}"
-          bind:tap="handleHistoryTap"
-          bindlongpress="deleteCurr"
-          data-index="{{index}}"
-          wx:key="*this"
-        >
-          <t-tag class="history-item margin-12" max-width="{{343}}" variant="light">{{item}}</t-tag>
-        </view>
-      </view>
-    </view>
-    <view class="popular-wrap">
-      <view class="search-header">
-        <text class="search-title">搜索发现</text>
-      </view>
-      <view class="search-content">
-        <view
-          class="search-item"
-          hover-class="hover-history-item"
-          wx:for="{{popularWords}}"
-          bind:tap="handlePopularTap"
-          data-index="{{index}}"
-          wx:key="*this"
-        >
-          <t-tag class="popular-item margin-12" max-width="{{343}}" variant="light" icon="search"> {{item}} </t-tag>
-        </view>
-      </view>
-    </view>
+
+  <!-- 搜索结果列表 -->
+  <view class="search-page__results" wx:if="{{results.length > 0}}">
+    <t-cell-group>
+      <t-cell
+        wx:for="{{results}}"
+        wx:key="_id"
+        title="{{item.title}}"
+        description="{{item.tagNames ? item.tagNames.join(' · ') : ''}}"
+        hover
+        arrow
+        data-id="{{item._id}}"
+        bind:click="onResultTap"
+      >
+        <t-image
+          slot="leftIcon"
+          src="{{item.coverUrl || ''}}"
+          mode="aspectFill"
+          width="80rpx"
+          height="80rpx"
+          shape="round"
+        />
+      </t-cell>
+    </t-cell-group>
   </view>
-  <t-dialog
-    visible="{{dialogShow}}"
-    content="{{dialog.message}}"
-    bindconfirm="confirm"
-    bind:close="close"
-    confirm-btn="确定"
-    cancel-btn="{{dialog.showCancelButton ? '取消' : null}}"
-    t-class-confirm="dialog__button-confirm"
-    t-class-cancel="dialog__button-cancel"
+
+  <!-- 搜索提示 -->
+  <view class="search-page__hint" wx:if="{{!searched && results.length === 0}}">
+    <text class="search-page__hint-text">输入关键词搜索图片集</text>
+  </view>
+
+  <!-- 无结果 -->
+  <empty-state
+    wx:if="{{searched && results.length === 0}}"
+    icon="🔍"
+    title="未找到相关图片集"
+    description="换个关键词试试吧"
   />
 </view>

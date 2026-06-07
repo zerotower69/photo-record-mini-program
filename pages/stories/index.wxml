@@ -1,5 +1,70 @@
-<page data-theme="{{theme}}" class="page">
-  <view class="stories-placeholder">
-    <text>故事集</text>
+<nav title-text="故事集" />
+<t-pull-down-refresh
+  value="{{refreshing}}"
+  usingCustomNavbar
+  loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+  bind:refresh="onRefresh"
+>
+  <view class="page stories-page">
+    <!-- 加载中 -->
+    <view class="stories-page__loading" wx:if="{{!loaded}}">
+      <t-loading theme="circular" size="48rpx" text="加载中..." />
+    </view>
+
+    <!-- 筛选栏 -->
+    <block wx:if="{{loaded}}">
+    <view class="stories-page__filter" wx:if="{{collections.length > 0}}">
+      <view
+        class="stories-page__filter-item {{filterCollectionId === '' ? 'stories-page__filter-item--active' : ''}}"
+        bind:tap="onClearFilter"
+      >
+        <text>全部</text>
+      </view>
+      <scroll-view scroll-x class="stories-page__filter-scroll">
+        <view
+          class="stories-page__filter-item {{filterCollectionId === item._id ? 'stories-page__filter-item--active' : ''}}"
+          wx:for="{{collections}}"
+          wx:key="_id"
+          data-id="{{item._id}}"
+          bind:tap="onFilterByCollection"
+        >
+          <text>{{item.title}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 故事列表 -->
+    <view class="stories-page__list" wx:if="{{filteredStories.length > 0}}">
+      <t-cell-group>
+        <t-cell
+          wx:for="{{filteredStories}}"
+          wx:key="_id"
+          title="{{item.title}}"
+          description="{{item.contentPreview}}"
+          hover
+          arrow
+          data-id="{{item.imageCollectionId}}"
+          bind:click="onStoryTap"
+        >
+          <t-tag
+            slot="rightIcon"
+            variant="light"
+            theme="{{item.isIntro ? 'primary' : 'default'}}"
+            size="small"
+          >
+            {{item.isIntro ? '简介' : '故事'}}
+          </t-tag>
+        </t-cell>
+      </t-cell-group>
+    </view>
+
+    <!-- 空状态 -->
+    <empty-state
+      wx:if="{{filteredStories.length === 0 && loaded}}"
+      icon="📖"
+      title="{{filterCollectionId ? '该图片集下暂无故事' : '暂无故事'}}"
+      description="去图片集中添加故事吧"
+    />
+    </block>
   </view>
-</page>
+</t-pull-down-refresh>

@@ -1,0 +1,30 @@
+@import '/styles/theme.less';
+
+.search-page {
+  min-height: 100vh;
+  .themed(background-color, --gb-bg-primary, @bg-primary);
+
+  &__input {
+    padding: var(--gb-space-md, @space-md);
+    .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  }
+
+  &__results {
+    margin: var(--gb-space-md, @space-md);
+
+    .t-cell-group {
+      border-radius: var(--gb-radius-md, 16rpx);
+      overflow: hidden;
+    }
+  }
+
+  &__hint {
+    .flex-center();
+    padding: var(--gb-space-xl, @space-xl) 0;
+  }
+
+  &__hint-text {
+    font-size: var(--gb-font-md, @font-md);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+}

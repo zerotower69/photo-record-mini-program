@@ -1,85 +1,56 @@
-import request from '~/api/request';
-import useToastBehavior from '~/behaviors/useToast';
-
 Page({
-  behaviors: [useToastBehavior],
-
   data: {
-    isLoad: false,
-    service: [],
-    personalInfo: {},
-    gridList: [
-      {
-        name: '全部发布',
-        icon: 'root-list',
-        type: 'all',
-        url: '',
-      },
-      {
-        name: '审核中',
-        icon: 'search',
-        type: 'progress',
-        url: '',
-      },
-      {
-        name: '已发布',
-        icon: 'upload',
-        type: 'published',
-        url: '',
-      },
-      {
-        name: '草稿箱',
-        icon: 'file-copy',
-        type: 'draft',
-        url: '',
-      },
-    ],
-
-    settingList: [
-      { name: '联系客服', icon: 'service', type: 'service' },
-      { name: '设置', icon: 'setting', type: 'setting', url: '/pages/setting/index' },
-    ],
+    stats: {
+      collectionCount: 0,
+      storyCount: 0,
+    },
   },
 
-  onLoad() {
-    this.getServiceList();
+  onShow() {
+    this.loadStats();
   },
 
-  async onShow() {
-    const Token = wx.getStorageSync('access_token');
-    const personalInfo = await this.getPersonalInfo();
+  /**
+   * 加载统计数据
+   */
+  async loadStats() {
+    try {
+      const db = wx.cloud.database();
 
-    if (Token) {
+      const [collectionResult, storyResult] = await Promise.all([
+        db.collection('image_collections').count(),
+        db.collection('stories').count(),
+      ]);
+
       this.setData({
-        isLoad: true,
-        personalInfo,
+        stats: {
+          collectionCount: collectionResult.total || 0,
+          storyCount: storyResult.total || 0,
+        },
       });
+    } catch (error) {
+      console.error('加载统计数据失败:', error);
     }
   },
 
-  getServiceList() {
-    request('/api/getServiceList').then((res) => {
-      const { service } = res.data.data;
-      this.setData({ service });
-    });
+  /**
+   * 跳转标签管理
+   */
+  onNavigateToTags() {
+    wx.navigateTo({ url: '/pages/tags/index' });
   },
 
-  async getPersonalInfo() {
-    const info = await request('/api/genPersonalInfo').then((res) => res.data.data);
-    return info;
+  /**
+   * 跳转分组管理
+   */
+  onNavigateToGroups() {
+    wx.navigateTo({ url: '/pages/groups/index' });
   },
 
-  onLogin(e) {
-    wx.showToast({ title: '登录功能开发中', icon: 'none' });
-  },
-
-  onNavigateTo() {
-    wx.navigateTo({ url: `/pages/my/info-edit/index` });
-  },
-
-  onEleClick(e) {
-    const { name, url } = e.currentTarget.dataset.data;
-    if (url) return;
-    this.onShowToast('#t-toast', name);
+  /**
+   * 跳转设置
+   */
+  onNavigateToSetting() {
+    wx.navigateTo({ url: '/pages/setting/index' });
   },
 });
