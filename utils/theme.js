@@ -25,8 +25,7 @@ function setTheme(theme) {
 }
 
 /**
- * 应用主题到当前页面
- * 通过设置 page 元素的 data-theme 属性触发 CSS 变量切换
+ * 应用主题到当前页面和 tab-bar
  * @param {string} theme - 'light' | 'dark'
  */
 function applyTheme(theme) {
@@ -40,6 +39,12 @@ function applyTheme(theme) {
   const app = getApp();
   if (app) {
     app.globalData.theme = theme;
+  }
+
+  // 更新自定义 tab-bar
+  const tabBar = app ? app.globalData._tabBar : null;
+  if (tabBar && tabBar.setData) {
+    tabBar.setData({ _theme: theme });
   }
 }
 
