@@ -67,6 +67,7 @@
 
 - 页面/组件名使用 kebab-case
 - LESS 中禁止硬编码颜色值，一律使用 CSS 变量或 LESS 变量
-- 云函数使用 `async/await`，统一错误返回格式 `{ errCode, errMsg, data }`
+- 云函数使用 `async/await`，统一错误返回格式 `{ code, msg, data }`（code: 0 成功，-1 系统错误，1 参数错误，2+ 业务错误）
 - WXML 模板保持简洁，复杂逻辑放在 JS 中处理
 - 组件需提供 `properties` 类型声明和默认值
+- **JSON `usingComponents` 中禁止使用 `~/` 路径别名**：`resolveAlias` 仅在 JS `require`/`import` 中生效，组件引用必须使用相对路径（如 `../../components/xxx/index`），TDesign 组件使用 `tdesign-miniprogram/xxx/xxx`
