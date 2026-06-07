@@ -1,0 +1,35 @@
+<!-- ========================================
+  image-carousel - 全宽图片走马灯组件
+  单图: 无指示器，不可滑动
+  多图: 圆点指示器，可手动滑动
+  ======================================== -->
+<view class="image-carousel">
+  <!-- 单图模式 -->
+  <view wx:if="{{images.length === 1}}" class="image-carousel__single">
+    <image
+      class="image-carousel__image"
+      src="{{images[0].tempFileURL || images[0].fileID}}"
+      mode="aspectFill"
+    />
+  </view>
+
+  <!-- 多图 swiper 模式 -->
+  <swiper
+    wx:elif="{{images.length > 1}}"
+    class="image-carousel__swiper"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(255,255,255,0.4)"
+    indicator-active-color="#5CB8A5"
+    autoplay="{{autoplay}}"
+    interval="{{interval}}"
+    circular="{{true}}"
+  >
+    <swiper-item wx:for="{{images}}" wx:key="index">
+      <image
+        class="image-carousel__image"
+        src="{{item.tempFileURL || item.fileID}}"
+        mode="aspectFill"
+      />
+    </swiper-item>
+  </swiper>
+</view>

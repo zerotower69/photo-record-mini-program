@@ -1,0 +1,24 @@
+<!-- ========================================
+  story-card - 故事卡片组件
+  展示标题、内容预览、简介标记
+  ======================================== -->
+<view
+  class="story-card {{story.isIntro ? 'story-card--intro' : ''}}"
+  bind:tap="onCardTap"
+  data-id="{{story._id}}"
+>
+  <view class="story-card__header">
+    <!-- 简介标记 -->
+    <view wx:if="{{story.isIntro}}" class="story-card__badge">★</view>
+    <view class="story-card__title">{{story.title}}</view>
+  </view>
+
+  <!-- 内容预览（前 50 字） -->
+  <view class="story-card__preview">{{previewText}}</view>
+
+  <!-- 底部时间 -->
+  <view class="story-card__footer">
+    <text class="story-card__time">{{formatTime}}</text>
+    <view class="story-card__arrow">›</view>
+  </view>
+</view>

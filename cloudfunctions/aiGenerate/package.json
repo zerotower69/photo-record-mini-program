@@ -1,0 +1,10 @@
+{
+  "name": "aiGenerate",
+  "version": "1.0.0",
+  "description": "AI 生成故事/简介，调用 GPT-4o 多模态 API",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "node-fetch": "^2.7.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "deleteStory",
+  "version": "1.0.0",
+  "description": "删除故事，清除 intro 引用",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

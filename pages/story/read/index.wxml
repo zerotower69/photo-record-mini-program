@@ -1,0 +1,33 @@
+<!-- ========================================
+  pages/story/read - 故事阅读页
+  标题 + 正文 + 编辑按钮
+  ======================================== -->
+<view class="page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="48rpx" />
+  </view>
+
+  <!-- 故事内容 -->
+  <block wx:elif="{{story}}">
+    <view class="story-read">
+      <view class="story-read__title">{{story.title}}</view>
+      <view class="story-read__meta">
+        <text class="story-read__time">{{formatTime}}</text>
+        <view wx:if="{{story.isIntro}}" class="story-read__badge">★ 简介故事</view>
+      </view>
+      <view class="story-read__content">{{story.content}}</view>
+    </view>
+  </block>
+
+  <!-- 编辑按钮 -->
+  <view wx:if="{{!loading && story}}" class="action-bar">
+    <t-button
+      theme="primary"
+      icon="edit"
+      size="large"
+      block
+      bind:tap="onEdit"
+    >编辑故事</t-button>
+  </view>
+</view>

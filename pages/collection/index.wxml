@@ -1,1 +1,75 @@
-<view class="page"><text>collection</text></view>
+<!-- ========================================
+  pages/collection - 图片集详情页
+  走马灯 + 标题 + 标签 + 分组 + 故事列表 + 新增按钮
+  ======================================== -->
+<view class="page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="48rpx" />
+  </view>
+
+  <!-- 详情内容 -->
+  <block wx:elif="{{collection}}">
+    <!-- 图片走马灯 -->
+    <image-carousel images="{{displayImages}}" />
+
+    <!-- 信息区域 -->
+    <view class="info-section">
+      <!-- 标题 -->
+      <view class="info-section__title">{{collection.title}}</view>
+
+      <!-- 简介预览 -->
+      <view wx:if="{{collection.introStoryPreview}}" class="info-section__intro">
+        {{collection.introStoryPreview}}
+      </view>
+
+      <!-- 标签 -->
+      <view wx:if="{{collection.tagNames && collection.tagNames.length > 0}}" class="info-section__tags">
+        <t-tag
+          wx:for="{{collection.tagNames}}"
+          wx:key="index"
+          size="small"
+          theme="primary"
+          variant="light"
+        >{{item}}</t-tag>
+      </view>
+
+      <!-- 分组 -->
+      <view wx:if="{{collection.groupName}}" class="info-section__group">
+        <t-icon name="folder" size="28rpx" />
+        <text>{{collection.groupName}}</text>
+      </view>
+    </view>
+
+    <!-- 故事列表 -->
+    <view class="story-section">
+      <view class="story-section__header">
+        <text class="story-section__title">故事</text>
+        <text class="story-section__count">共 {{stories.length}} 篇</text>
+      </view>
+
+      <!-- 有故事 -->
+      <block wx:if="{{stories.length > 0}}">
+        <story-card
+          wx:for="{{stories}}"
+          wx:key="_id"
+          story="{{item}}"
+        />
+      </block>
+
+      <!-- 空状态 -->
+      <t-empty
+        wx:else
+        icon="info-circle"
+        description="还没有故事，点击下方按钮创建"
+      />
+    </view>
+  </block>
+
+  <!-- 新增故事悬浮按钮 -->
+  <t-fab
+    icon="add"
+    text="新增故事"
+    bind:click="onAddStory"
+  />
+</view>

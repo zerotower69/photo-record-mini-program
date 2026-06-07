@@ -1,0 +1,9 @@
+{
+  "name": "getCollectionDetail",
+  "version": "1.0.0",
+  "description": "查询图片集详情 + 关联故事",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

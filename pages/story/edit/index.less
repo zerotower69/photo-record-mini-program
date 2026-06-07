@@ -1,0 +1,118 @@
+@import '/variable.less';
+
+// ========================================
+// pages/story/edit - 故事编辑器样式
+// ========================================
+
+.page {
+  padding-bottom: 120rpx;
+}
+
+// 表单区域
+.form-section {
+  padding: var(--gb-space-md, 24rpx);
+  .themed(background-color, --gb-bg-card, @bg-card);
+  margin-bottom: var(--gb-space-sm, 16rpx);
+
+  &--inline {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.form-label {
+  font-size: var(--gb-font-md, 28rpx);
+  font-weight: 600;
+  .themed(color, --gb-text-primary, @text-primary);
+  margin-bottom: 12rpx;
+}
+
+// AI 功能区
+.ai-section {
+  padding: var(--gb-space-md, 24rpx);
+  .themed(background-color, --gb-bg-card, @bg-card);
+  margin-bottom: var(--gb-space-sm, 16rpx);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-bottom: 16rpx;
+  }
+
+  &__title {
+    font-size: var(--gb-font-md, 28rpx);
+    font-weight: 600;
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__label {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-secondary, @text-secondary);
+    margin-bottom: 12rpx;
+    display: block;
+  }
+
+  &__images {
+    margin-bottom: 16rpx;
+  }
+
+  &__prompt {
+    margin-bottom: 16rpx;
+  }
+}
+
+// 图片选择器
+.image-picker {
+  display: flex;
+  gap: 12rpx;
+  white-space: nowrap;
+  padding-bottom: 8rpx;
+
+  &__item {
+    position: relative;
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: var(--gb-radius-sm, 8rpx);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 4rpx solid transparent;
+    transition: border-color 0.2s;
+
+    &--selected {
+      border-color: var(--gb-brand, #5CB8A5);
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__check {
+    position: absolute;
+    top: 4rpx;
+    right: 4rpx;
+    width: 32rpx;
+    height: 32rpx;
+    border-radius: 50%;
+    background-color: var(--gb-brand, #5CB8A5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+}
+
+// 底部保存按钮
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--gb-space-sm, 16rpx) var(--gb-space-md, 24rpx);
+  padding-bottom: calc(var(--gb-space-sm, 16rpx) + env(safe-area-inset-bottom));
+  .themed(background-color, --gb-bg-card, @bg-card);
+  .themed(box-shadow, --gb-shadow-float, 0 -4rpx 16rpx rgba(92, 184, 165, 0.08));
+}

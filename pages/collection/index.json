@@ -1,1 +1,12 @@
-{}
+{
+  "usingComponents": {
+    "image-carousel": "../../components/image-carousel/index",
+    "story-card": "../../components/story-card/index",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-empty": "tdesign-miniprogram/empty/empty",
+    "t-fab": "tdesign-miniprogram/fab/fab"
+  },
+  "navigationBarTitleText": "图片集详情"
+}

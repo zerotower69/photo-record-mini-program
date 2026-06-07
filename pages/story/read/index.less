@@ -1,0 +1,68 @@
+@import '/variable.less';
+
+// ========================================
+// pages/story/read - 故事阅读页样式
+// ========================================
+
+.page {
+  padding-bottom: 120rpx;
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400rpx;
+}
+
+.story-read {
+  padding: var(--gb-space-md, 24rpx);
+
+  &__title {
+    font-size: var(--gb-font-xxl, 44rpx);
+    font-weight: 700;
+    .themed(color, --gb-text-primary, @text-primary);
+    line-height: 1.3;
+    margin-bottom: 16rpx;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    margin-bottom: 32rpx;
+    padding-bottom: 24rpx;
+    border-bottom: 2rpx solid @border-color;
+    border-bottom: 2rpx solid var(--gb-border-color, @border-color);
+  }
+
+  &__time {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+
+  &__badge {
+    font-size: var(--gb-font-sm, 24rpx);
+    color: #FAAD14;
+    font-weight: 500;
+  }
+
+  &__content {
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-text-primary, @text-primary);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--gb-space-sm, 16rpx) var(--gb-space-md, 24rpx);
+  padding-bottom: calc(var(--gb-space-sm, 16rpx) + env(safe-area-inset-bottom));
+  .themed(background-color, --gb-bg-card, @bg-card);
+  .themed(box-shadow, --gb-shadow-float, 0 -4rpx 16rpx rgba(92, 184, 165, 0.08));
+}
