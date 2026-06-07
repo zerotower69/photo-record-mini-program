@@ -17,7 +17,7 @@
     {
       "root": "pages/story",
       "name": "story",
-      "pages": ["index"]
+      "pages": ["index", "read/index", "edit/index"]
     },
     {
       "root": "pages/tags",

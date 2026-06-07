@@ -6,6 +6,29 @@ App({
   onLaunch() {
     // 初始化云开发
     initCloud();
+
+    // 微信登录：获取 code 并通过云函数换取 openid
+    wx.login({
+      success: (res) => {
+        if (res.code) {
+          wx.cloud.callFunction({
+            name: 'getOpenid',
+            data: { code: res.code },
+          }).then((result) => {
+            const { openid } = result.result.data || {};
+            if (openid) {
+              this.globalData.openid = openid;
+            }
+          }).catch((err) => {
+            console.error('获取 openid 失败:', err);
+          });
+        }
+      },
+      fail: (err) => {
+        console.error('wx.login 失败:', err);
+      },
+    });
+
     const theme = getTheme();
     applyTheme(theme);
 
@@ -30,5 +53,6 @@ App({
   globalData: {
     userInfo: null,
     theme: 'light',
+    openid: null,
   },
 });
