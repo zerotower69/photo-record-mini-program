@@ -1,0 +1,9 @@
+{
+  "name": "manageGroup",
+  "version": "1.0.0",
+  "description": "分组增删改，改名时批量同步 image_collections",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
