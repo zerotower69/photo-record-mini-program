@@ -19,6 +19,7 @@
   </view>
 
   <!-- 多图 swiper 模式 -->
+  <!-- 注意：不绑定 current prop，让 swiper 自己管理内部状态，避免 setData 导致的指示器闪烁 -->
   <swiper
     wx:elif="{{images.length > 1}}"
     class="waterfall-card__swiper"
@@ -29,10 +30,9 @@
     indicator-dots="{{true}}"
     indicator-color="rgba(255,255,255,0.5)"
     indicator-active-color="#5CB8A5"
-    current="{{swiperCurrent}}"
     bindchange="onSwiperChange"
   >
-    <swiper-item wx:for="{{displayImages}}" wx:key="index">
+    <swiper-item wx:for="{{displayImages}}" wx:key="fileID">
       <image
         class="waterfall-card__image"
         src="{{item.tempFileURL || item.fileID}}"

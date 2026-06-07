@@ -48,6 +48,17 @@ Component({
       const images = collection.images || [];
       const displayImages = images.slice(0, 9); // 最多显示 9 张
 
+      // 避免 tempFileURL 更新触发的无意义重渲染
+      // 比较 fileID 列表，若完全相同则跳过 setData
+      const newFileIDs = displayImages.map((img) => img.fileID).join(',');
+      if (newFileIDs === this._prevFileIDs && this._prevFileIDs !== undefined) {
+        // 仅静默更新 images 引用，不触发渲染
+        this.data.images = images;
+        this.data.displayImages = displayImages;
+        return;
+      }
+      this._prevFileIDs = newFileIDs;
+
       // 计算图片显示高度
       // 使用第一张图片的宽高比计算，columnWidth / width * height
       let imageHeight = 360; // 默认高度
