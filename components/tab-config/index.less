@@ -1,0 +1,95 @@
+@import '/styles/theme.less';
+
+.tab-config {
+  &__list {
+    .themed(background-color, --gb-bg-secondary, @bg-secondary);
+    border-radius: var(--gb-radius-md, 16rpx);
+    overflow: hidden;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 24rpx 24rpx;
+    .themed(background-color, --gb-bg-secondary, @bg-secondary);
+    position: relative;
+    transition: background-color 0.15s;
+
+    &:not(:last-child) {
+      border-bottom: 1rpx solid var(--gb-border-color-light, @border-color-light);
+    }
+
+    &--dragging {
+      border-radius: var(--gb-radius-md, 16rpx);
+      .themed(background-color, --gb-bg-card, @bg-card);
+    }
+  }
+
+  &__handle {
+    margin-right: var(--gb-space-sm, 16rpx);
+    display: flex;
+    align-items: center;
+  }
+
+  &__name {
+    flex: 1;
+  }
+
+  &__label {
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__delete {
+    margin-left: var(--gb-space-sm, 16rpx);
+    padding: 8rpx;
+    display: flex;
+    align-items: center;
+  }
+
+  &__empty {
+    padding: 48rpx 24rpx;
+    text-align: center;
+  }
+
+  &__empty-text {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+
+  &__add {
+    margin-top: var(--gb-space-md, 24rpx);
+  }
+
+  &__max {
+    margin-top: var(--gb-space-md, 24rpx);
+    text-align: center;
+  }
+
+  &__max-text {
+    font-size: var(--gb-font-sm, 24rpx);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+  }
+}
+
+.add-popup {
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  border-radius: var(--gb-radius-lg, 24rpx) var(--gb-radius-lg, 24rpx) 0 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+
+  &__header {
+    padding: var(--gb-space-lg, 32rpx);
+    border-bottom: 1rpx solid var(--gb-border-color, @border-color);
+  }
+
+  &__title {
+    font-size: var(--gb-font-lg, 32rpx);
+    font-weight: @font-weight-bold;
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__list {
+    max-height: 480rpx;
+    overflow-y: auto;
+  }
+}

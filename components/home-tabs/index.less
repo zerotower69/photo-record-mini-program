@@ -1,0 +1,50 @@
+@import '/styles/theme.less';
+
+.home-tabs {
+  width: 100%;
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+
+  &__scroll {
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  &__track {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--gb-space-md, 24rpx);
+    gap: 4rpx;
+  }
+
+  &__item {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-text-secondary, @text-secondary);
+    white-space: nowrap;
+    transition: color 0.2s;
+
+    &--active {
+      font-weight: @font-weight-bold;
+      .themed(color, --gb-brand, @brand);
+    }
+  }
+
+  &__label {
+    line-height: 1.4;
+  }
+
+  &__indicator {
+    position: absolute;
+    bottom: 4rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32rpx;
+    height: 6rpx;
+    border-radius: 3rpx;
+    .themed(background-color, --gb-brand, @brand);
+  }
+}

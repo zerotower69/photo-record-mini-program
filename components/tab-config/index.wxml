@@ -1,0 +1,96 @@
+<!-- ======================================== -->
+<!-- tab-config - 设置页首页标签配置组件              -->
+<!-- 拖拽排序 + 删除 + 添加分组                      -->
+<!-- ======================================== -->
+
+<view class="tab-config">
+  <!-- 列表 -->
+  <view class="tab-config__list">
+    <view
+      wx:for="{{homeTabs}}"
+      wx:key="key"
+      class="tab-config__item {{dragIndex === index ? 'tab-config__item--dragging' : ''}}"
+      style="{{dragIndex === index ? dragStyle : ''}}"
+      data-index="{{index}}"
+      bind:touchstart="onTouchStart"
+      bind:touchmove="onTouchMove"
+      bind:touchend="onTouchEnd"
+    >
+      <!-- 拖拽手柄 -->
+      <view class="tab-config__handle" wx:if="{{item.type !== 'all'}}">
+        <t-icon name="move" size="36rpx" color="var(--gb-text-placeholder, #999)" />
+      </view>
+
+      <!-- 名称 -->
+      <view class="tab-config__name">
+        <text class="tab-config__label">
+          {{item.type === 'all' ? '🔒 全部 (固定)' : item.name}}
+        </text>
+      </view>
+
+      <!-- 删除按钮（"全部"不可删除） -->
+      <view
+        wx:if="{{item.type !== 'all'}}"
+        class="tab-config__delete"
+        data-index="{{index}}"
+        catch:tap="onRemove"
+      >
+        <t-icon name="close" size="32rpx" color="var(--gb-error, #FF4D4F)" />
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{homeTabs.length <= 1}}" class="tab-config__empty">
+      <text class="tab-config__empty-text">添加分组到首页标签</text>
+    </view>
+  </view>
+
+  <!-- 添加分组按钮 -->
+  <view class="tab-config__add" wx:if="{{homeTabs.length < 7}}">
+    <t-button
+      theme="primary"
+      variant="outline"
+      size="medium"
+      block
+      icon="add"
+      bind:tap="onOpenAddPopup"
+    >添加分组 ({{homeTabs.length - 1}}/6)</t-button>
+  </view>
+  <view wx:else class="tab-config__max">
+    <text class="tab-config__max-text">已达到上限 (6个分组)</text>
+  </view>
+
+  <!-- 选择分组弹窗 -->
+  <t-popup
+    visible="{{showAddPopup}}"
+    placement="bottom"
+    bind:visible-change="onAddPopupChange"
+  >
+    <view class="add-popup">
+      <view class="add-popup__header">
+        <text class="add-popup__title">选择分组</text>
+      </view>
+
+      <view class="add-popup__list" wx:if="{{availableGroups.length > 0}}">
+        <t-cell-group>
+          <t-cell
+            wx:for="{{availableGroups}}"
+            wx:key="_id"
+            title="{{item.name}}"
+            description="{{item.description || ''}}"
+            hover
+            data-id="{{item._id}}"
+            bind:click="onSelectGroup"
+          />
+        </t-cell-group>
+      </view>
+
+      <empty-state
+        wx:else
+        icon="📁"
+        title="暂无可用分组"
+        description="所有分组已添加或暂无分组"
+      />
+    </view>
+  </t-popup>
+</view>

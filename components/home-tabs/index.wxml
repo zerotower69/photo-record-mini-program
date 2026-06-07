@@ -1,0 +1,24 @@
+<!-- ======================================== -->
+<!-- home-tabs - 首页分组 tabs 组件                  -->
+<!-- 横向滚动 + "全部"固定 + active 指示器           -->
+<!-- ======================================== -->
+
+<view class="home-tabs">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="home-tabs__scroll">
+    <view class="home-tabs__track">
+      <view
+        wx:for="{{_tabs}}"
+        wx:key="_key"
+        class="home-tabs__item {{activeIndex === index ? 'home-tabs__item--active' : ''}}"
+        data-index="{{index}}"
+        bind:tap="onTabTap"
+      >
+        <text class="home-tabs__label">{{item.type === 'all' ? '全部' : item.name}}</text>
+        <view
+          wx:if="{{activeIndex === index}}"
+          class="home-tabs__indicator"
+        ></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
