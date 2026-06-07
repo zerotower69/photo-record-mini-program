@@ -150,8 +150,7 @@ Page({
 
       const { list, hasMore } = res.result.data;
       const convertedList = await this.convertFileIDsToTempURLs(list);
-      const enrichedList = this.enrichWithTagNames(convertedList);
-      const { leftItems, rightItems } = this.distributeItems(enrichedList);
+      const { leftItems, rightItems } = this.distributeItems(convertedList);
 
       this.setData({
         leftItems,
@@ -171,24 +170,6 @@ Page({
         icon: 'none',
       });
     }
-  },
-
-  /**
-   * 为集合数据添加标签名称
-   */
-  enrichWithTagNames(list) {
-    const { tags } = this.data;
-    if (!tags.length) return list;
-
-    const tagMap = {};
-    tags.forEach((tag) => {
-      tagMap[tag._id] = tag.name;
-    });
-
-    return list.map((item) => {
-      const tagNames = (item.tagIds || []).map((id) => tagMap[id] || id).filter(Boolean);
-      return { ...item, tagNames };
-    });
   },
 
   /**
@@ -215,8 +196,7 @@ Page({
 
       const { list, hasMore } = res.result.data;
       const convertedList = await this.convertFileIDsToTempURLs(list);
-      const enrichedList = this.enrichWithTagNames(convertedList);
-      const { leftItems, rightItems } = this.distributeItems(enrichedList, true);
+      const { leftItems, rightItems } = this.distributeItems(convertedList, true);
 
       this.setData({
         leftItems,

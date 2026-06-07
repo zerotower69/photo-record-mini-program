@@ -17,38 +17,22 @@
 }
 
 .tag-item {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  padding: 12rpx 24rpx;
-  border-radius: var(--gb-radius-round, 50%);
-  .themed(background-color, --gb-bg-primary, @bg-primary);
-  .themed(border, --gb-border-color, 1rpx solid @border-color);
-  border: 1rpx solid var(--gb-border-color, @border-color);
-  transition: all 0.2s ease;
-
-  &--selected {
-    .themed(background-color, --gb-brand, @brand);
-    .themed(border-color, --gb-brand, @brand);
-    border-color: var(--gb-brand, @brand);
-  }
-}
-
-.tag-name {
-  .themed(color, --gb-text-primary, @text-primary);
+  padding: 8rpx 24rpx;
+  border-radius: 32rpx;
   font-size: var(--gb-font-sm, 24rpx);
   line-height: 1.4;
 
-  .tag-item--selected & {
-    color: var(--gb-text-inverse, @text-inverse);
-  }
-}
+  // 未选中 = info 灰色
+  .themed(color, --gb-text-secondary, @text-secondary);
+  .themed(background-color, --gb-border-color-light, @border-color-light);
 
-.tag-check {
-  margin-left: 8rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  &--selected {
+    // 选中 = primary 品牌色
+    color: var(--gb-text-inverse, @text-inverse);
+    .themed(background-color, --gb-brand, @brand);
+  }
 }
 
 // ---- 空状态 ----
@@ -76,11 +60,13 @@
 }
 
 .create-input {
-  padding: 16rpx 24rpx;
+  padding: 20rpx 24rpx;
+  min-height: 80rpx;
   border-radius: var(--gb-radius-md, 16rpx);
   .themed(background-color, --gb-bg-primary, @bg-primary);
   .themed(color, --gb-text-primary, @text-primary);
   font-size: var(--gb-font-md, 28rpx);
+  line-height: 1.5;
   border: 1rpx solid var(--gb-border-color, @border-color);
 }
 

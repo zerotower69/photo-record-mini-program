@@ -15,16 +15,26 @@
     display: flex;
     align-items: center;
     padding: 0 16rpx;
-
-    .t-search {
-      --td-search-height: 64rpx;
-      --td-search-font-size: @font-size-mini;
-      width: 375rpx;
-
-      .t-icon {
-        font-size: @font-size-default !important;
-      }
-    }
   }
-  --td-drawer-title-font-size: 48rpx;
+
+  &__brand {
+    font-size: var(--gb-font-lg, @font-lg);
+    font-weight: @font-weight-bold;
+    .themed(color, --gb-brand, @brand);
+    margin-left: 8rpx;
+  }
+}
+
+.drawer {
+  width: 560rpx;
+  min-height: 100vh;
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  padding: 0 32rpx 32rpx;
+
+  &__title {
+    font-size: var(--gb-font-xl, @font-xl);
+    font-weight: @font-weight-bold;
+    .themed(color, --gb-text-primary, @text-primary);
+    padding: 32rpx 16rpx 24rpx;
+  }
 }

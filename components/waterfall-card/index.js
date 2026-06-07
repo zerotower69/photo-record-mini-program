@@ -38,6 +38,7 @@ Component({
     displayTags: [],
     tagOverflow: 0,
     groupName: '',
+    swiperCurrent: 0,
   },
 
   observers: {
@@ -83,6 +84,25 @@ Component({
       wx.navigateTo({
         url: `/pages/collection/index?id=${collection._id}`,
       });
+    },
+
+    /** 点击图片区域 — 预览大图（阻止冒泡，不触发卡片跳转） */
+    onImageTap() {
+      const { images, swiperCurrent } = this.data;
+      if (!images || images.length === 0) return;
+
+      const urls = images.map((img) => img.tempFileURL || img.fileID).filter(Boolean);
+      if (urls.length === 0) return;
+
+      wx.previewImage({
+        urls,
+        current: urls[swiperCurrent] || urls[0],
+      });
+    },
+
+    /** 记录 swiper 当前页 */
+    onSwiperChange(e) {
+      this.setData({ swiperCurrent: e.detail.current });
     },
   },
 });

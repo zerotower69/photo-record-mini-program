@@ -1,6 +1,6 @@
 <!-- ======================================== -->
-<!-- publish - 发布图片集页面                       -->
-<!-- 图片选择区 + 标题输入 + 标签选择 + 分组选择 + 发布按钮 -->
+<!-- publish - 发布/编辑图片集页面                       -->
+<!-- 图片选择区 + 标题输入 + 标签选择 + 分组选择 + 提交按钮 -->
 <!-- ======================================== -->
 
 <view class="page">
@@ -49,13 +49,12 @@
         <text class="section-required">*</text>
       </view>
       <view class="title-input-wrap">
-        <input
-          class="title-input"
-          placeholder="请输入图片集标题"
-          placeholder-class="title-input-placeholder"
+        <t-input
           value="{{title}}"
-          bindinput="onTitleInput"
-          maxlength="50"
+          placeholder="请输入图片集标题"
+          clearable
+          maxlength="{{50}}"
+          bind:change="onTitleInput"
         />
         <text class="title-count">{{title.length}}/50</text>
       </view>
@@ -79,32 +78,10 @@
         <text>分组</text>
         <text class="section-hint">（可选，单选）</text>
       </view>
-
-      <view wx:if="{{groups.length > 0}}" class="group-list">
-        <block wx:for="{{groups}}" wx:key="_id">
-          <view
-            class="group-item {{groupId === item._id ? 'group-item--selected' : ''}}"
-            data-id="{{item._id}}"
-            bindtap="onSelectGroup"
-          >
-            <text class="group-name">{{item.name}}</text>
-            <view wx:if="{{groupId === item._id}}" class="group-check">
-              <t-icon name="check" size="24rpx" color="#fff" />
-            </view>
-          </view>
-        </block>
-      </view>
-      <view wx:else class="group-empty">
-        <text class="group-empty-text">暂无分组</text>
-      </view>
-
-      <!-- 清除分组选择 -->
-      <view wx:if="{{groupId}}" class="group-clear" bindtap="onClearGroup">
-        <text class="group-clear-text">清除分组选择</text>
-      </view>
+      <group-selector value="{{groupId}}" bind:change="onGroupChange" />
     </view>
 
-    <!-- 发布按钮 -->
+    <!-- 提交按钮 -->
     <view class="submit-area">
       <t-button
         theme="primary"
@@ -114,7 +91,7 @@
         disabled="{{isSubmitting || images.length === 0}}"
         bind:tap="onSubmit"
       >
-        {{isSubmitting ? '发布中...' : '发布'}}
+        {{isSubmitting ? (mode === 'edit' ? '保存中...' : '发布中...') : (mode === 'edit' ? '保存修改' : '发布')}}
       </t-button>
     </view>
   </view>

@@ -3,21 +3,27 @@
 <!-- 标签列表 + 多选 + 新建输入                      -->
 <!-- ======================================== -->
 
+<wxs module="fn">
+var indexOf = function(arr, val) {
+  if (!arr) return -1;
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === val) return i;
+  }
+  return -1;
+};
+module.exports.indexOf = indexOf;
+</wxs>
+
 <view class="tag-selector">
   <!-- 标签列表 -->
   <view class="tag-list">
-    <block wx:for="{{tags}}" wx:key="_id">
-      <view
-        class="tag-item {{utils.isSelected(selectedIds, item._id) ? 'tag-item--selected' : ''}}"
-        data-id="{{item._id}}"
-        bindtap="onToggleTag"
-      >
-        <text class="tag-name">{{item.name}}</text>
-        <view wx:if="{{utils.isSelected(selectedIds, item._id)}}" class="tag-check">
-          <t-icon name="check" size="24rpx" color="#fff" />
-        </view>
-      </view>
-    </block>
+    <view
+      wx:for="{{tags}}"
+      wx:key="_id"
+      class="tag-item {{fn.indexOf(_selectedIds, item._id) >= 0 ? 'tag-item--selected' : ''}}"
+      data-id="{{item._id}}"
+      bind:tap="onToggleTag"
+    >{{item.name}}</view>
 
     <!-- 空状态 -->
     <view wx:if="{{tags.length === 0 && !showInput}}" class="tag-empty">

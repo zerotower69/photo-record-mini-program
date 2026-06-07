@@ -3,7 +3,7 @@
   "usingComponents": {
     "t-navbar": "tdesign-miniprogram/navbar/navbar",
     "t-icon": "tdesign-miniprogram/icon/icon",
-    "t-drawer": "tdesign-miniprogram/drawer/drawer",
-    "t-search": "tdesign-miniprogram/search/search"
+    "t-popup": "tdesign-miniprogram/popup/popup",
+    "settings-panel": "../settings-panel/index"
   }
 }

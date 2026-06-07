@@ -11,83 +11,34 @@ Component({
   },
   data: {
     visible: false,
-    sidebar: [
-      {
-        title: '首页',
-        url: 'pages/home/index',
-        isSidebar: true,
-      },
-      {
-        title: '故事集',
-        url: 'pages/stories/index',
-        isSidebar: true,
-      },
-      {
-        title: '搜索页',
-        url: 'pages/search/index',
-        isSidebar: false,
-      },
-      {
-        title: '发布页',
-        url: 'pages/publish/index',
-        isSidebar: false,
-      },
-      {
-        title: '个人中心页',
-        url: 'pages/my/index',
-        isSidebar: true,
-      },
-      {
-        title: '个人信息表单页',
-        url: 'pages/my/info-edit/index',
-        isSidebar: false,
-      },
-      {
-        title: '设置页',
-        url: 'pages/setting/index',
-        isSidebar: false,
-      },
-    ],
+    appName: '',
     statusHeight: 0,
   },
   lifetimes: {
     ready() {
+      const app = getApp();
       const statusHeight = wx.getWindowInfo().statusBarHeight;
-      this.setData({ statusHeight });
+      this.setData({
+        statusHeight,
+        appName: (app && app.globalData && app.globalData.appName) || '帧思忆',
+      });
     },
   },
   methods: {
     openDrawer() {
-      this.setData({
-        visible: true,
-      });
+      this.setData({ visible: true });
     },
-    itemClick(e) {
-      const that = this;
-      const { isSidebar, url } = e.detail.item;
-      if (isSidebar) {
-        wx.switchTab({
-          url: `/${url}`,
-        }).then(() => {
-          // 防止点回tab时，sidebar依旧是展开模式
-          that.setData({
-            visible: false,
-          });
-        });
-      } else {
-        wx.navigateTo({
-          url: `/${url}`,
-        }).then(() => {
-          that.setData({
-            visible: false,
-          });
-        });
+
+    onPopupChange(e) {
+      if (!e.detail.visible) {
+        this.setData({ visible: false });
       }
     },
 
-    searchTurn() {
-      wx.navigateTo({
-        url: `/pages/search/index`,
+    onThemeChange(e) {
+      wx.showToast({
+        title: e.detail.isDark ? '已切换为深色模式' : '已切换为亮色模式',
+        icon: 'none',
       });
     },
   },

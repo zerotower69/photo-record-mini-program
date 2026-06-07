@@ -107,7 +107,6 @@
   height: 200rpx;
   border-radius: var(--gb-radius-md, 16rpx);
   .themed(background-color, --gb-bg-secondary, @bg-secondary);
-  .themed(border, --gb-border-color, 1rpx dashed @border-color);
   border: 2rpx dashed var(--gb-border-color, @border-color);
   display: flex;
   flex-direction: column;
@@ -131,88 +130,16 @@
 .title-input-wrap {
   display: flex;
   align-items: center;
-  .themed(background-color, --gb-bg-secondary, @bg-secondary);
-  border-radius: var(--gb-radius-md, 16rpx);
-  padding: 0 var(--gb-space-md, 24rpx);
-  border: 1rpx solid var(--gb-border-color, @border-color);
-}
-
-.title-input {
-  flex: 1;
-  padding: var(--gb-space-md, 24rpx) 0;
-  .themed(color, --gb-text-primary, @text-primary);
-  font-size: var(--gb-font-md, 28rpx);
-}
-
-.title-input-placeholder {
-  .themed(color, --gb-text-placeholder, @text-placeholder);
+  gap: var(--gb-space-sm, 16rpx);
 }
 
 .title-count {
   .themed(color, --gb-text-placeholder, @text-placeholder);
   font-size: var(--gb-font-sm, 24rpx);
-  margin-left: var(--gb-space-sm, 16rpx);
+  white-space: nowrap;
 }
 
-// ---- 分组选择 ----
-.group-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gb-space-sm, 16rpx);
-}
-
-.group-item {
-  display: flex;
-  align-items: center;
-  padding: 12rpx 24rpx;
-  border-radius: var(--gb-radius-round, 50%);
-  .themed(background-color, --gb-bg-secondary, @bg-secondary);
-  .themed(border, --gb-border-color, 1rpx solid @border-color);
-  border: 1rpx solid var(--gb-border-color, @border-color);
-  transition: all 0.2s ease;
-
-  &--selected {
-    .themed(background-color, --gb-brand, @brand);
-    .themed(border-color, --gb-brand, @brand);
-    border-color: var(--gb-brand, @brand);
-  }
-}
-
-.group-name {
-  .themed(color, --gb-text-primary, @text-primary);
-  font-size: var(--gb-font-sm, 24rpx);
-
-  .group-item--selected & {
-    color: var(--gb-text-inverse, @text-inverse);
-  }
-}
-
-.group-check {
-  margin-left: 8rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.group-empty {
-  padding: 16rpx 0;
-}
-
-.group-empty-text {
-  .themed(color, --gb-text-placeholder, @text-placeholder);
-  font-size: var(--gb-font-sm, 24rpx);
-}
-
-.group-clear {
-  margin-top: var(--gb-space-sm, 16rpx);
-}
-
-.group-clear-text {
-  .themed(color, --gb-brand, @brand);
-  font-size: var(--gb-font-sm, 24rpx);
-}
-
-// ---- 发布按钮 ----
+// ---- 提交按钮 ----
 .submit-area {
   margin-top: var(--gb-space-xl, 48rpx);
   padding-top: var(--gb-space-lg, 32rpx);

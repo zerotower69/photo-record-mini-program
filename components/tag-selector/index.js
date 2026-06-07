@@ -13,17 +13,23 @@ Component({
     selectedIds: {
       type: Array,
       value: [],
+      observer(newVal) {
+        this.setData({ _selectedIds: newVal || [] });
+      },
     },
   },
 
   data: {
     tags: [],           // 已有标签列表
+    _selectedIds: [],   // 本地选中状态（与 property 同步）
     showInput: false,   // 是否显示新建输入框
     newTagName: '',     // 新建标签名称
   },
 
   lifetimes: {
     attached() {
+      // 初始同步 property 值
+      this.setData({ _selectedIds: this.properties.selectedIds || [] });
       this.loadTags();
     },
   },
@@ -41,7 +47,6 @@ Component({
         this.setData({ tags: result.data });
       } catch (err) {
         console.error('加载标签失败:', err);
-        wx.showToast({ title: '加载标签失败', icon: 'none' });
       }
     },
 
@@ -50,22 +55,22 @@ Component({
      */
     onToggleTag(e) {
       const { id } = e.currentTarget.dataset;
-      const { selectedIds } = this.data;
-      const index = selectedIds.indexOf(id);
+      const { _selectedIds } = this.data;
+      const index = _selectedIds.indexOf(id);
 
       let newSelectedIds;
       if (index > -1) {
-        // 取消选中
-        newSelectedIds = [...selectedIds];
+        newSelectedIds = [..._selectedIds];
         newSelectedIds.splice(index, 1);
       } else {
-        // 选中
-        newSelectedIds = [...selectedIds, id];
+        newSelectedIds = [..._selectedIds, id];
       }
 
-      this.triggerEvent('change', {
-        selectedIds: newSelectedIds,
-      });
+      // 本地立即更新（视觉立即响应）
+      this.setData({ _selectedIds: newSelectedIds });
+
+      // 通知父组件
+      this.triggerEvent('change', { selectedIds: newSelectedIds });
     },
 
     /**
@@ -107,44 +112,26 @@ Component({
       try {
         const db = wx.cloud.database();
         const result = await db.collection('tags').add({
-          data: {
-            name,
-            createTime: Date.now(),
-          },
+          data: { name, createTime: Date.now() },
         });
 
-        const newTag = {
-          _id: result._id,
-          name,
-          createTime: Date.now(),
-        };
+        const newTag = { _id: result._id, name, createTime: Date.now() };
 
-        // 更新标签列表
         const tags = [newTag, ...this.data.tags];
+        const newSelectedIds = [...this.data._selectedIds, newTag._id];
+
         this.setData({
           tags,
+          _selectedIds: newSelectedIds,
           showInput: false,
           newTagName: '',
         });
 
-        // 自动选中新标签
-        const { selectedIds } = this.data;
-        this.triggerEvent('change', {
-          selectedIds: [...selectedIds, newTag._id],
-        });
+        this.triggerEvent('change', { selectedIds: newSelectedIds });
       } catch (err) {
         console.error('创建标签失败:', err);
         wx.showToast({ title: '创建标签失败', icon: 'none' });
       }
-    },
-
-    /**
-     * 判断标签是否选中（WXML 中使用）
-     */
-    utils: {
-      isSelected(selectedIds, id) {
-        return selectedIds && selectedIds.indexOf(id) > -1;
-      },
     },
   },
 });

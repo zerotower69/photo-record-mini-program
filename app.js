@@ -54,5 +54,6 @@ App({
     userInfo: null,
     theme: 'light',
     openid: null,
+    appName: '帧思忆',
   },
 });

@@ -1,6 +1,7 @@
 <!-- ========================================
   waterfall-card - 瀑布流卡片组件
   单图直接显示 / 多图 swiper 轮播 + info bar
+  图片区 tap → 预览大图 / info 区 tap → 详情页
   ======================================== -->
 <view
   class="waterfall-card"
@@ -9,7 +10,7 @@
   style="width: {{columnWidth}}rpx;"
 >
   <!-- 单图模式 -->
-  <view wx:if="{{images.length === 1}}" class="waterfall-card__image-wrap">
+  <view wx:if="{{images.length === 1}}" class="waterfall-card__image-wrap" catch:tap="onImageTap">
     <image
       class="waterfall-card__image"
       src="{{images[0].tempFileURL || images[0].fileID}}"
@@ -28,12 +29,15 @@
     indicator-dots="{{true}}"
     indicator-color="rgba(255,255,255,0.5)"
     indicator-active-color="#5CB8A5"
+    current="{{swiperCurrent}}"
+    bindchange="onSwiperChange"
   >
     <swiper-item wx:for="{{displayImages}}" wx:key="index">
       <image
         class="waterfall-card__image"
         src="{{item.tempFileURL || item.fileID}}"
         mode="aspectFill"
+        catch:tap="onImageTap"
       />
     </swiper-item>
   </swiper>
@@ -52,15 +56,19 @@
     <!-- 底部：标签 + 分组 -->
     <view class="waterfall-card__footer">
       <view class="waterfall-card__tags">
-        <view
-          class="waterfall-card__tag"
+        <t-tag
           wx:for="{{displayTags}}"
           wx:key="index"
-        >{{item}}</view>
-        <view
+          size="small"
+          theme="primary"
+          variant="light"
+        >{{item}}</t-tag>
+        <t-tag
           wx:if="{{tagOverflow > 0}}"
-          class="waterfall-card__tag-overflow"
-        >+{{tagOverflow}}</view>
+          size="small"
+          theme="default"
+          variant="light"
+        >+{{tagOverflow}}</t-tag>
       </view>
       <view
         wx:if="{{groupName}}"

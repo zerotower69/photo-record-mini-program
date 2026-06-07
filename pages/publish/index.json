@@ -5,7 +5,7 @@
     "t-button": "tdesign-miniprogram/button/button",
     "t-input": "tdesign-miniprogram/input/input",
     "t-toast": "tdesign-miniprogram/toast/toast",
-    "t-dialog": "tdesign-miniprogram/dialog/dialog",
-    "tag-selector": "/components/tag-selector/index"
+    "tag-selector": "/components/tag-selector/index",
+    "group-selector": "/components/group-selector/index"
   }
 }
