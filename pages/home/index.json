@@ -5,6 +5,7 @@
     "nav": "/components/nav",
     "waterfall-card": "/components/waterfall-card/index",
     "fab-button": "/components/fab-button/index",
+    "home-tabs": "/components/home-tabs/index",
     "t-icon": "tdesign-miniprogram/icon/icon",
     "t-popup": "tdesign-miniprogram/popup/popup"
   }

@@ -8,11 +8,18 @@
 
   <!-- 主体内容区 -->
   <view class="home-container">
-    <!-- 标签筛选栏 -->
+    <!-- 分组 tabs（一级过滤） -->
+    <home-tabs
+      tabs="{{homeTabs}}"
+      activeIndex="{{activeHomeTabIndex}}"
+      bind:change="onTabChange"
+    />
+
+    <!-- 标签筛选栏（二级过滤） -->
     <view class="home-toolbar">
       <view class="home-toolbar__tag {{tagId ? 'home-toolbar__tag--active' : ''}}" bind:tap="onTagFilterTap">
         <t-icon name="discount" size="32rpx" />
-        <text>{{tagId ? tagName : '筛选'}}</text>
+        <text>{{tagId ? tagName : '标签筛选'}}</text>
       </view>
       <view wx:if="{{tagId}}" class="home-toolbar__clear" bind:tap="onClearTag">
         <t-icon name="close" size="28rpx" />

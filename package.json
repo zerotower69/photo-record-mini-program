@@ -19,7 +19,8 @@
   "description": "a start-kit for wechat miniprogram powerby TDesign miniprogram",
   "dependencies": {
     "dayjs": "^1.11.21",
-    "tdesign-miniprogram": "^1.11.2"
+    "tdesign-miniprogram": "^1.11.2",
+    "westore": "^0.1.12"
   },
   "devDependencies": {
     "eslint": "^8.49.0",

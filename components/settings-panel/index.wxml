@@ -13,6 +13,11 @@
   </view>
 
   <view class="settings-panel__section">
+    <view class="settings-panel__section-title">首页标签</view>
+    <tab-config />
+  </view>
+
+  <view class="settings-panel__section">
     <view class="settings-panel__section-title">关于</view>
     <t-cell-group>
       <t-cell title="应用名称" note="{{appName}}" />

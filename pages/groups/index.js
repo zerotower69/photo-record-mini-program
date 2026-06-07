@@ -1,3 +1,6 @@
+import store from '~/store/index'
+import { syncGroupsWithTabs } from '~/utils/homeTabs'
+
 Page({
   data: {
     groups: [],
@@ -138,6 +141,8 @@ Page({
           return;
         }
         wx.showToast({ title: '更新成功', icon: 'success' });
+        // 同步 homeTabs：改名
+        this.syncStoreTabs();
       } else {
         // 新增
         const res = await wx.cloud.callFunction({
@@ -191,6 +196,8 @@ Page({
       wx.showToast({ title: '删除成功', icon: 'success' });
       this.setData({ deleteDialogVisible: false });
       this.loadGroups();
+      // 同步 homeTabs：移除已删除的分组
+      this.syncStoreTabs();
     } catch (error) {
       console.error('删除分组失败:', error);
       wx.showToast({ title: '删除失败', icon: 'none' });
@@ -202,5 +209,14 @@ Page({
    */
   onDeleteDialogClose() {
     this.setData({ deleteDialogVisible: false });
+  },
+
+  /**
+   * 同步 homeTabs：过滤已删除分组，刷新 name
+   */
+  syncStoreTabs() {
+    if (!store.data.homeTabs || store.data.homeTabs.length <= 1) return
+    const synced = syncGroupsWithTabs(store.data.homeTabs, this.data.groups)
+    store.setHomeTabs(synced)
   },
 });

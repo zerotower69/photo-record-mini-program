@@ -1,15 +1,17 @@
 // ========================================
 // pages/home - 首页瀑布流
-// 双列瀑布流布局，下拉刷新，上拉加载，标签筛选
+// 双列瀑布流布局，分组 tabs + 标签筛选，下拉刷新，上拉加载
 // ========================================
 
-import { Waterfall } from '~/utils/waterfall';
-import { getNavbarTotalHeight } from '~/utils/navbar';
+import { Waterfall } from '~/utils/waterfall'
+import { getNavbarTotalHeight } from '~/utils/navbar'
+import store from '~/store/index'
+import { getDefaultTabs, syncGroupsWithTabs } from '~/utils/homeTabs'
 
 // 常量
-const PAGE_SIZE = 20;
-const INFO_BAR_ESTIMATE = 130; // info bar 估计高度（rpx）
-const SKELETON_COUNT = 4; // 骨架屏数量
+const PAGE_SIZE = 20
+const INFO_BAR_ESTIMATE = 130
+const SKELETON_COUNT = 4
 
 Page({
   data: {
@@ -25,7 +27,12 @@ Page({
     hasMore: true,
     pageNum: 1,
 
-    // 筛选
+    // 分组 tabs（一级过滤）
+    homeTabs: [{ type: 'all' }],
+    activeHomeTabIndex: 0,
+    groupId: '',
+
+    // 标签筛选（二级过滤）
     tagId: '',
     tagName: '',
     tags: [],
@@ -41,102 +48,154 @@ Page({
   },
 
   onLoad() {
-    const navbarHeight = getNavbarTotalHeight();
-    const scrollHeight = this.calcScrollHeight(navbarHeight);
-    this.setData({ navbarHeight, scrollHeight });
-    this.initWaterfall();
-    this.initSkeleton();
-    this.loadData();
-    this.loadTags();
+    const navbarHeight = getNavbarTotalHeight()
+    const scrollHeight = this.calcScrollHeight(navbarHeight)
+    this.setData({ navbarHeight, scrollHeight })
+    this.initWaterfall()
+    this.initSkeleton()
+    this.initTabs()
+    this.loadData()
+    this.loadTags()
+  },
+
+  onShow() {
+    // 从其他页面返回时同步 tabs 并刷新数据
+    if (store.data.homeTabs) {
+      this.setData({ homeTabs: store.data.homeTabs })
+    }
+    // 非首次进入时刷新
+    if (this._loaded) {
+      this.setData({ pageNum: 1, leftItems: [], rightItems: [], loading: true })
+      this.waterfall && this.waterfall.reset()
+      this.loadData()
+    }
+    this._loaded = true
+  },
+
+  /**
+   * 初始化 tabs：首次使用取默认分组，否则从 store 读取
+   */
+  async initTabs() {
+    // 先从 store 加载
+    if (store.data.homeTabs && store.data.homeTabs.length > 0 && store.data.homeTabsConfigured) {
+      this.setData({
+        homeTabs: store.data.homeTabs,
+        activeHomeTabIndex: store.data.activeHomeTabIndex || 0,
+      })
+      return
+    }
+
+    // 未配置 → 加载分组列表 → 取默认
+    try {
+      const db = wx.cloud.database()
+      const result = await db.collection('groups')
+        .orderBy('createTime', 'asc')
+        .get()
+      const groups = result.data || []
+      const defaultTabs = getDefaultTabs(groups)
+
+      // 写入 store
+      store.data.homeTabs = defaultTabs
+      store.data.homeTabsConfigured = false
+      store.commit()
+
+      this.setData({
+        homeTabs: defaultTabs,
+        activeHomeTabIndex: 0,
+      })
+    } catch (err) {
+      console.error('初始化 tabs 失败:', err)
+    }
+  },
+
+  /**
+   * Tab 切换
+   */
+  onTabChange(e) {
+    const { index, groupId } = e.detail
+
+    store.setActiveTab(index)
+
+    this.setData({
+      activeHomeTabIndex: index,
+      groupId: groupId || '',
+      loading: true,
+      pageNum: 1,
+      leftItems: [],
+      rightItems: [],
+    })
+    this.waterfall.reset()
+    this.loadData()
   },
 
   /**
    * 计算 scroll-view 高度（px）
    */
   calcScrollHeight(navbarHeight) {
-    const systemInfo = wx.getWindowInfo();
-    const windowHeight = systemInfo.windowHeight;
-    const tabBarHeight = 56; // tab bar 高度约 112rpx = 56px (iPhone 6)
-    const toolbarHeight = 44; // 工具栏高度约 80rpx = 40px
-    return windowHeight - navbarHeight - tabBarHeight - toolbarHeight;
+    const systemInfo = wx.getWindowInfo()
+    const windowHeight = systemInfo.windowHeight
+    const tabBarHeight = 56
+    const tabsHeight = 44  // home-tabs 高度
+    const toolbarHeight = 44
+    return windowHeight - navbarHeight - tabBarHeight - tabsHeight - toolbarHeight
   },
 
-  /**
-   * 初始化瀑布流参数
-   */
   initWaterfall() {
-    // 屏幕宽度 750rpx，减去左右 padding(24rpx*2) 和列间距(16rpx)
-    const totalWidthRpx = 750;
-    const paddingRpx = 24 * 2; // 48rpx
-    const gapRpx = 16;
-    const availableRpx = totalWidthRpx - paddingRpx - gapRpx;
-    const columnWidthRpx = Math.floor(availableRpx / 2);
-
-    this.waterfall = new Waterfall(columnWidthRpx);
-    this.setData({ columnWidth: columnWidthRpx });
+    const totalWidthRpx = 750
+    const paddingRpx = 24 * 2
+    const gapRpx = 16
+    const availableRpx = totalWidthRpx - paddingRpx - gapRpx
+    const columnWidthRpx = Math.floor(availableRpx / 2)
+    this.waterfall = new Waterfall(columnWidthRpx)
+    this.setData({ columnWidth: columnWidthRpx })
   },
 
-  /**
-   * 初始化骨架屏占位
-   */
   initSkeleton() {
-    const heights = this.generateSkeletonHeights();
-    const skeletonLeft = [heights[0], heights[2]];
-    const skeletonRight = [heights[1], heights[3]];
-    this.setData({ skeletonLeft, skeletonRight });
+    const heights = this.generateSkeletonHeights()
+    this.setData({
+      skeletonLeft: [heights[0], heights[2]],
+      skeletonRight: [heights[1], heights[3]],
+    })
   },
 
-  /**
-   * 将 cloud:// 文件 ID 批量转换为临时 HTTPS URL
-   * @param {Array} list - 图片集列表
-   * @returns {Array} 转换后的列表，每个 image 对象附加 tempFileURL 字段
-   */
   async convertFileIDsToTempURLs(list) {
-    if (!list || list.length === 0) return list;
+    if (!list || list.length === 0) return list
 
-    // 收集所有 cloud:// 开头的 fileID
-    const fileIDs = [];
+    const fileIDs = []
     list.forEach((item) => {
       (item.images || []).forEach((img) => {
         if (img.fileID && img.fileID.startsWith('cloud://')) {
-          fileIDs.push(img.fileID);
+          fileIDs.push(img.fileID)
         }
-      });
-    });
+      })
+    })
 
-    if (fileIDs.length === 0) return list;
+    if (fileIDs.length === 0) return list
 
     try {
-      const res = await wx.cloud.getTempFileURL({ fileList: fileIDs });
-      // 建立 fileID -> tempFileURL 映射
-      const fileMap = {};
-      (res.fileList || []).forEach((file) => {
+      const res = await wx.cloud.getTempFileURL({ fileList: fileIDs })
+      const fileMap = {}
+      ;(res.fileList || []).forEach((file) => {
         if (file.tempFileURL) {
-          fileMap[file.fileID] = file.tempFileURL;
-        } else {
-          console.warn('获取临时 URL 失败:', file.fileID, file.errMsg);
+          fileMap[file.fileID] = file.tempFileURL
         }
-      });
+      })
 
-      // 为每个 image 附加 tempFileURL
       return list.map((item) => ({
         ...item,
         images: (item.images || []).map((img) => ({
           ...img,
           tempFileURL: fileMap[img.fileID] || '',
         })),
-      }));
+      }))
     } catch (err) {
-      console.error('转换临时 URL 失败:', err);
-      return list;
+      console.error('转换临时 URL 失败:', err)
+      return list
     }
   },
 
-  /**
-   * 加载图片集数据
-   */
   async loadData() {
-    const { pageNum, tagId } = this.data;
+    const { pageNum, tagId, groupId } = this.data
 
     try {
       const res = await wx.cloud.callFunction({
@@ -145,12 +204,13 @@ Page({
           pageSize: PAGE_SIZE,
           pageNum,
           tagId: tagId || undefined,
+          groupId: groupId || undefined,
         },
-      });
+      })
 
-      const { list, hasMore } = res.result.data;
-      const convertedList = await this.convertFileIDsToTempURLs(list);
-      const { leftItems, rightItems } = this.distributeItems(convertedList);
+      const { list, hasMore } = res.result.data
+      const convertedList = await this.convertFileIDsToTempURLs(list)
+      const { leftItems, rightItems } = this.distributeItems(convertedList)
 
       this.setData({
         leftItems,
@@ -158,31 +218,21 @@ Page({
         hasMore,
         loading: false,
         refreshing: false,
-      });
+      })
     } catch (error) {
-      console.error('加载数据失败:', error);
-      this.setData({
-        loading: false,
-        refreshing: false,
-      });
-      wx.showToast({
-        title: '加载失败，请重试',
-        icon: 'none',
-      });
+      console.error('加载数据失败:', error)
+      this.setData({ loading: false, refreshing: false })
+      wx.showToast({ title: '加载失败，请重试', icon: 'none' })
     }
   },
 
-  /**
-   * 加载更多数据
-   */
   async loadMore() {
-    const { hasMore, loadingMore, pageNum } = this.data;
-    if (!hasMore || loadingMore) return;
+    const { hasMore, loadingMore, pageNum } = this.data
+    if (!hasMore || loadingMore) return
 
-    this.setData({ loadingMore: true });
-
-    const nextPage = pageNum + 1;
-    this.setData({ pageNum: nextPage });
+    this.setData({ loadingMore: true })
+    const nextPage = pageNum + 1
+    this.setData({ pageNum: nextPage })
 
     try {
       const res = await wx.cloud.callFunction({
@@ -191,125 +241,77 @@ Page({
           pageSize: PAGE_SIZE,
           pageNum: nextPage,
           tagId: this.data.tagId || undefined,
+          groupId: this.data.groupId || undefined,
         },
-      });
+      })
 
-      const { list, hasMore } = res.result.data;
-      const convertedList = await this.convertFileIDsToTempURLs(list);
-      const { leftItems, rightItems } = this.distributeItems(convertedList, true);
+      const { list, hasMore } = res.result.data
+      const convertedList = await this.convertFileIDsToTempURLs(list)
+      const { leftItems, rightItems } = this.distributeItems(convertedList, true)
 
-      this.setData({
-        leftItems,
-        rightItems,
-        hasMore,
-        loadingMore: false,
-      });
+      this.setData({ leftItems, rightItems, hasMore, loadingMore: false })
     } catch (error) {
-      console.error('加载更多失败:', error);
-      this.setData({
-        loadingMore: false,
-        pageNum,
-      });
+      console.error('加载更多失败:', error)
+      this.setData({ loadingMore: false, pageNum })
     }
   },
 
-  /**
-   * 使用瀑布流算法分配 items 到两列
-   * @param {Array} newItems - 新数据
-   * @param {boolean} append - 是否追加到现有数据
-   */
   distributeItems(newItems, append = false) {
-    const leftItems = append ? [...this.data.leftItems] : [];
-    const rightItems = append ? [...this.data.rightItems] : [];
+    const leftItems = append ? [...this.data.leftItems] : []
+    const rightItems = append ? [...this.data.rightItems] : []
 
-    if (!append) {
-      this.waterfall.reset();
-    }
+    if (!append) this.waterfall.reset()
 
     newItems.forEach((item) => {
-      const estimatedHeight = this.estimateCardHeight(item);
-      const { column } = this.waterfall.add(estimatedHeight);
+      const estimatedHeight = this.estimateCardHeight(item)
+      const { column } = this.waterfall.add(estimatedHeight)
+      if (column === 0) leftItems.push(item)
+      else rightItems.push(item)
+    })
 
-      if (column === 0) {
-        leftItems.push(item);
-      } else {
-        rightItems.push(item);
-      }
-    });
-
-    return { leftItems, rightItems };
+    return { leftItems, rightItems }
   },
 
-  /**
-   * 估算卡片高度（rpx）
-   * 图片高度 + info bar 估计高度
-   */
   estimateCardHeight(collection) {
-    const { columnWidth } = this.data;
-    const images = collection.images || [];
-
+    const { columnWidth } = this.data
+    const images = collection.images || []
     if (images.length > 0 && images[0].width && images[0].height) {
-      const { width, height } = images[0];
-      return Math.round((columnWidth / width) * height) + INFO_BAR_ESTIMATE;
+      const { width, height } = images[0]
+      return Math.round((columnWidth / width) * height) + INFO_BAR_ESTIMATE
     }
-
-    // 默认高度
-    return 360 + INFO_BAR_ESTIMATE;
+    return 360 + INFO_BAR_ESTIMATE
   },
 
-  /**
-   * 下拉刷新
-   */
   onRefresh() {
-    this.setData({
-      refreshing: true,
-      pageNum: 1,
-    });
-    this.loadData();
+    this.setData({ refreshing: true, pageNum: 1 })
+    this.loadData()
   },
 
-  /**
-   * 上拉加载更多
-   */
   onLoadMore() {
-    this.loadMore();
+    this.loadMore()
   },
 
-  /**
-   * 加载标签列表
-   */
   async loadTags() {
     try {
-      const db = wx.cloud.database();
-      const res = await db.collection('tags').get();
-      this.setData({ tags: res.data });
+      const db = wx.cloud.database()
+      const res = await db.collection('tags').get()
+      this.setData({ tags: res.data })
     } catch (error) {
-      console.error('加载标签失败:', error);
+      console.error('加载标签失败:', error)
     }
   },
 
-  /**
-   * 点击标签筛选
-   */
   onTagFilterTap() {
-    if (this.data.tags.length === 0) {
-      this.loadTags();
-    }
-    this.setData({ showTagPopup: true });
+    if (this.data.tags.length === 0) this.loadTags()
+    this.setData({ showTagPopup: true })
   },
 
-  /**
-   * 标签弹窗关闭
-   */
   onTagPopupChange(e) {
-    this.setData({ showTagPopup: e.detail.visible });
+    this.setData({ showTagPopup: e.detail.visible })
   },
 
-  /**
-   * 选择标签
-   */
   onSelectTag(e) {
-    const { id, name } = e.currentTarget.dataset;
+    const { id, name } = e.currentTarget.dataset
     this.setData({
       tagId: id || '',
       tagName: name || '',
@@ -318,14 +320,11 @@ Page({
       pageNum: 1,
       leftItems: [],
       rightItems: [],
-    });
-    this.waterfall.reset();
-    this.loadData();
+    })
+    this.waterfall.reset()
+    this.loadData()
   },
 
-  /**
-   * 清除标签筛选
-   */
   onClearTag() {
     this.setData({
       tagId: '',
@@ -334,20 +333,16 @@ Page({
       pageNum: 1,
       leftItems: [],
       rightItems: [],
-    });
-    this.waterfall.reset();
-    this.loadData();
+    })
+    this.waterfall.reset()
+    this.loadData()
   },
 
-  /**
-   * 生成骨架屏占位高度（随机变化）
-   */
   generateSkeletonHeights() {
-    const heights = [];
+    const heights = []
     for (let i = 0; i < SKELETON_COUNT; i++) {
-      // 随机高度 280-420rpx
-      heights.push(280 + Math.floor(Math.random() * 140));
+      heights.push(280 + Math.floor(Math.random() * 140))
     }
-    return heights;
+    return heights
   },
-});
+})
