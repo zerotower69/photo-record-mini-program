@@ -5,8 +5,14 @@
   .themed(border-top-color, --gb-border-color, @border-color);
   border-top: 1rpx solid;
 
-  &-item {
-    margin: 0;
-    padding: var(--gb-space-sm, @space-sm);
+  // TDesign tab-bar 文字颜色覆盖
+  --td-tab-bar-color: var(--gb-text-secondary, @text-secondary);
+  --td-tab-bar-active-color: var(--gb-brand, @brand);
+
+  &[data-theme='dark'] {
+    --td-bg-color-container: #16213E;
+    --td-tab-bar-bg-color: #16213E;
+    --td-tab-bar-color: #999999;
+    --td-tab-bar-active-color: #7EC9B8;
   }
 }
