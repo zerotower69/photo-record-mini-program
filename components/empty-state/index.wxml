@@ -1,0 +1,8 @@
+<view class="empty-state">
+  <view class="empty-state__icon" wx:if="{{icon}}">{{icon}}</view>
+  <view class="empty-state__title" wx:if="{{title}}">{{title}}</view>
+  <view class="empty-state__description" wx:if="{{description}}">{{description}}</view>
+  <view class="empty-state__action" wx:if="{{actionText}}">
+    <t-button theme="primary" size="medium" bind:tap="onAction">{{actionText}}</t-button>
+  </view>
+</view>

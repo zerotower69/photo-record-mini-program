@@ -1,0 +1,13 @@
+@import '/styles/theme.less';
+
+.settings-panel {
+  &__section {
+    margin: var(--gb-space-md, @space-md) 0 0;
+  }
+
+  &__section-title {
+    font-size: var(--gb-font-sm, @font-sm);
+    .themed(color, --gb-text-placeholder, @text-placeholder);
+    padding: 0 0 var(--gb-space-sm, @space-sm) 16rpx;
+  }
+}

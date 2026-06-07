@@ -1,0 +1,33 @@
+@import '/styles/theme.less';
+
+.empty-state {
+  .flex-center();
+  .flex-column();
+  padding: var(--gb-space-xl, @space-xl) var(--gb-space-lg, @space-lg);
+  text-align: center;
+
+  &__icon {
+    font-size: 96rpx;
+    line-height: 1.2;
+    margin-bottom: var(--gb-space-md, @space-md);
+  }
+
+  &__title {
+    font-size: var(--gb-font-lg, @font-lg);
+    font-weight: @font-weight-medium;
+    .themed(color, --gb-text-primary, @text-primary);
+    margin-bottom: var(--gb-space-sm, @space-sm);
+  }
+
+  &__description {
+    font-size: var(--gb-font-md, @font-md);
+    .themed(color, --gb-text-secondary, @text-secondary);
+    line-height: @line-height-normal;
+    margin-bottom: var(--gb-space-lg, @space-lg);
+    max-width: 480rpx;
+  }
+
+  &__action {
+    margin-top: var(--gb-space-sm, @space-sm);
+  }
+}

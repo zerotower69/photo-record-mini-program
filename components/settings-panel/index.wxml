@@ -1,0 +1,22 @@
+<view class="settings-panel">
+  <view class="settings-panel__section">
+    <view class="settings-panel__section-title">外观</view>
+    <t-cell-group>
+      <t-cell title="深色模式">
+        <t-switch
+          slot="rightIcon"
+          value="{{isDarkMode}}"
+          bind:change="onThemeSwitch"
+        />
+      </t-cell>
+    </t-cell-group>
+  </view>
+
+  <view class="settings-panel__section">
+    <view class="settings-panel__section-title">关于</view>
+    <t-cell-group>
+      <t-cell title="应用名称" note="{{appName}}" />
+      <t-cell title="版本号" note="{{appVersion}}" />
+    </t-cell-group>
+  </view>
+</view>

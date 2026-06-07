@@ -1,0 +1,69 @@
+@import '/styles/theme.less';
+
+.group-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  border-radius: var(--gb-radius-md, 16rpx);
+  border: 1rpx solid var(--gb-border-color, @border-color);
+
+  &__text {
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-text-primary, @text-primary);
+
+    &--placeholder {
+      .themed(color, --gb-text-placeholder, @text-placeholder);
+    }
+  }
+}
+
+.group-popup {
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  border-radius: var(--gb-radius-lg, 24rpx) var(--gb-radius-lg, 24rpx) 0 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+
+  &__header {
+    .flex-between();
+    padding: var(--gb-space-lg, 32rpx);
+    border-bottom: 1rpx solid var(--gb-border-color, @border-color);
+  }
+
+  &__title {
+    font-size: var(--gb-font-lg, 32rpx);
+    font-weight: @font-weight-bold;
+    .themed(color, --gb-text-primary, @text-primary);
+  }
+
+  &__clear {
+    font-size: var(--gb-font-md, 28rpx);
+    .themed(color, --gb-brand, @brand);
+  }
+
+  &__list {
+    max-height: 400rpx;
+    overflow-y: auto;
+  }
+
+  &__create {
+    padding: var(--gb-space-md, 24rpx) var(--gb-space-lg, 32rpx);
+    border-top: 1rpx solid var(--gb-border-color, @border-color);
+  }
+
+  &__create-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gb-space-sm, 16rpx);
+  }
+
+  &__create-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--gb-space-sm, 16rpx);
+  }
+
+  &__create-btn {
+    // wrapper for outline button
+  }
+}

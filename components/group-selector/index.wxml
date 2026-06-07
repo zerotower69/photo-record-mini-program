@@ -1,0 +1,86 @@
+<!-- ======================================== -->
+<!-- group-selector - 分组选择器组件                 -->
+<!-- 选择入口 + 底部弹窗(列表+内联新建)              -->
+<!-- ======================================== -->
+
+<view class="group-selector">
+  <!-- 选择入口 -->
+  <view class="group-trigger" bind:tap="onOpenPopup">
+    <text class="group-trigger__text {{selectedName ? '' : 'group-trigger__text--placeholder'}}">
+      {{selectedName || '请选择分组'}}
+    </text>
+    <t-icon name="chevron-right" size="36rpx" color="var(--gb-text-placeholder, #999)" />
+  </view>
+
+  <!-- 分组列表弹窗 -->
+  <t-popup
+    visible="{{showPopup}}"
+    placement="bottom"
+    bind:visible-change="onPopupChange"
+  >
+    <view class="group-popup">
+      <view class="group-popup__header">
+        <text class="group-popup__title">选择分组</text>
+        <view wx:if="{{selectedId}}" class="group-popup__clear" bind:tap="onClear">清除</view>
+      </view>
+
+      <!-- 分组列表 -->
+      <view class="group-popup__list" wx:if="{{groups.length > 0}}">
+        <t-cell-group>
+          <t-cell
+            wx:for="{{groups}}"
+            wx:key="_id"
+            title="{{item.name}}"
+            description="{{item.description || ''}}"
+            hover
+            data-id="{{item._id}}"
+            bind:click="onSelect"
+          >
+            <t-icon
+              wx:if="{{selectedId === item._id}}"
+              slot="rightIcon"
+              name="check"
+              size="40rpx"
+              color="var(--gb-brand, #5CB8A5)"
+            />
+          </t-cell>
+        </t-cell-group>
+      </view>
+
+      <!-- 空状态 -->
+      <empty-state
+        wx:else
+        icon="📁"
+        title="暂无分组"
+        description="在下方输入名称创建分组"
+      />
+
+      <!-- 新建分组（内联在弹窗中） -->
+      <view class="group-popup__create">
+        <view wx:if="{{showCreate}}" class="group-popup__create-form">
+          <t-input
+            value="{{inputName}}"
+            placeholder="分组名称（最多8个字）"
+            clearable
+            maxlength="{{8}}"
+            bind:change="onNameChange"
+          />
+          <t-input
+            value="{{inputDesc}}"
+            placeholder="分组描述（可选）"
+            clearable
+            maxlength="{{100}}"
+            bind:change="onDescChange"
+          />
+          <view class="group-popup__create-actions">
+            <t-button size="small" variant="outline" bind:tap="onCancelCreate">取消</t-button>
+            <t-button size="small" theme="primary" bind:tap="onCreateConfirm">创建</t-button>
+          </view>
+        </view>
+        <view wx:else class="group-popup__create-btn">
+          <t-button theme="primary" variant="outline" block icon="add" bind:tap="onShowCreate">新建分组</t-button>
+        </view>
+      </view>
+    </view>
+  </t-popup>
+</view>
