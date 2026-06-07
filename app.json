@@ -1,37 +1,37 @@
 {
-  "pages": ["pages/home/index", "pages/message/index", "pages/my/index"],
+  "pages": ["pages/home/index", "pages/stories/index", "pages/my/index"],
   "usingComponents": {
     "t-toast": "tdesign-miniprogram/toast/toast"
   },
   "subpackages": [
     {
+      "root": "pages/publish",
+      "name": "publish",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/collection",
+      "name": "collection",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/story",
+      "name": "story",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/tags",
+      "name": "tags",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/groups",
+      "name": "groups",
+      "pages": ["index"]
+    },
+    {
       "root": "pages/search",
       "name": "search",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/my/info-edit",
-      "name": "edit",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/chat",
-      "name": "chat",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/login",
-      "name": "login",
-      "pages": ["login"]
-    },
-    {
-      "root": "pages/loginCode",
-      "name": "loginCode",
-      "pages": ["loginCode"]
-    },
-    {
-      "root": "pages/dataCenter",
-      "name": "dataCenter",
       "pages": ["index"]
     },
     {
@@ -40,15 +40,15 @@
       "pages": ["index"]
     },
     {
-      "root": "pages/release",
-      "name": "release",
+      "root": "pages/my/info-edit",
+      "name": "info-edit",
       "pages": ["index"]
     }
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Weixin",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "帧思",
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
@@ -59,8 +59,8 @@
         "text": "首页"
       },
       {
-        "pagePath": "pages/message/index",
-        "text": "消息"
+        "pagePath": "pages/stories/index",
+        "text": "故事集"
       },
       {
         "pagePath": "pages/my/index",

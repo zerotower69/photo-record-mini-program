@@ -1,0 +1,85 @@
+// ========================================
+// 主题 - 暗色主题（预留）
+// 后续迭代完善暗色主题视觉设计
+// 通过 page[data-theme='dark'] 选择器覆盖 CSS 变量
+// ========================================
+
+page[data-theme='dark'] {
+  // ---- 品牌色（暗色下稍亮） ----
+  --gb-brand: #7EC9B8;
+  --gb-brand-light: #5CB8A5;
+  --gb-brand-dark: #8ED5C6;
+  --gb-brand-active: #4A9A8B;
+
+  // ---- 文字色 ----
+  --gb-text-primary: #E8E8E8;
+  --gb-text-secondary: #999999;
+  --gb-text-placeholder: #666666;
+  --gb-text-disabled: #444444;
+  --gb-text-inverse: #1A1A1A;
+
+  // ---- 背景色 ----
+  --gb-bg-primary: #1A1A2E;
+  --gb-bg-secondary: #16213E;
+  --gb-bg-card: #1F2F4A;
+  --gb-bg-mask: rgba(0, 0, 0, 0.7);
+
+  // ---- 边框色 ----
+  --gb-border-color: #2A2A3E;
+  --gb-border-color-light: #222236;
+
+  // ---- 阴影（暗色下更淡） ----
+  --gb-shadow-card: 0 2rpx 12rpx rgba(0, 0, 0, 0.3);
+  --gb-shadow-float: 0 8rpx 24rpx rgba(0, 0, 0, 0.4);
+}
+
+// ========================================
+// TDesign 组件变量覆盖（暗色主题）
+// ========================================
+page[data-theme='dark'],
+.page[data-theme='dark'] {
+  // ---- TDesign 品牌色 ----
+  --td-brand-color-1: #1A3A35;
+  --td-brand-color-2: #234D46;
+  --td-brand-color-3: #2D6157;
+  --td-brand-color-4: #387468;
+  --td-brand-color-5: #4A9A8B;
+  --td-brand-color-6: #5CB8A5;
+  --td-brand-color-7: #7EC9B8;
+  --td-brand-color-8: #A0DACD;
+  --td-brand-color-9: #C2EBE2;
+  --td-brand-color-10: #E4F5F0;
+  --td-primary-color-1: #1A3A35;
+  --td-primary-color-2: #234D46;
+  --td-primary-color-3: #2D6157;
+  --td-primary-color-4: #387468;
+  --td-primary-color-5: #4A9A8B;
+  --td-primary-color-6: #5CB8A5;
+  --td-primary-color-7: #7EC9B8;
+  --td-primary-color-8: #A0DACD;
+  --td-primary-color-9: #C2EBE2;
+  --td-primary-color-10: #E4F5F0;
+  --td-brand-color: #7EC9B8;
+  --td-brand-color-active: #A0DACD;
+  --td-brand-color-disabled: #2D6157;
+  --td-brand-color-light: #1A3A35;
+  --td-brand-color-light-active: #234D46;
+  --td-text-color-brand: #7EC9B8;
+  --td-text-color-link: #7EC9B8;
+
+  // ---- TDesign 背景色 ----
+  --td-bg-color-page: #1A1A2E;
+  --td-bg-color-container: #1F2F4A;
+  --td-bg-color-secondarycontainer: #1A1A2E;
+  --td-bg-color-specialcomponent: #1F2F4A;
+
+  // ---- TDesign 文字色 ----
+  --td-text-color-primary: #E8E8E8;
+  --td-text-color-secondary: #999999;
+  --td-text-color-placeholder: #666666;
+
+  // ---- TDesign 语义色 ----
+  --td-success-color: #52C41A;
+  --td-warning-color: #FAAD14;
+  --td-error-color: #FF4D4F;
+}

@@ -1,0 +1,46 @@
+// ========================================
+// 全局样式
+// reset、page 基础样式
+// ========================================
+
+@import './theme.less';
+
+// 重置默认样式
+view,
+text,
+image,
+scroll-view,
+swiper,
+swiper-item,
+navigator,
+button,
+input,
+textarea,
+label,
+picker,
+canvas,
+video,
+map,
+open-data,
+web-view,
+cover-view,
+cover-image {
+  box-sizing: border-box;
+}
+
+// page 基础样式
+page {
+  .themed(background-color, --gb-bg-primary, @bg-primary);
+  font-family: var(--gb-font-family, @font-family-base);
+  font-size: var(--gb-font-md, @font-md);
+  color: var(--gb-text-primary, @text-primary);
+  line-height: @line-height-normal;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+}
+
+// 图片默认样式
+image {
+  display: block;
+  max-width: 100%;
+}

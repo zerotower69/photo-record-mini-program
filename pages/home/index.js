@@ -1,5 +1,6 @@
 import Message from 'tdesign-miniprogram/message/index';
 import request from '~/api/request';
+import { getNavbarTotalHeight } from '~/utils/navbar';
 
 // 获取应用实例
 // const app = getApp()
@@ -9,6 +10,7 @@ Page({
     enable: false,
     swiperList: [],
     cardInfo: [],
+    navbarHeight: 0,
     // 发布
     motto: 'Hello World',
     userInfo: {},
@@ -31,6 +33,8 @@ Page({
     });
   },
   onLoad(option) {
+    const navbarHeight = getNavbarTotalHeight();
+    this.setData({ navbarHeight });
     if (wx.getUserProfile) {
       this.setData({
         canIUseGetUserProfile: true,
@@ -76,7 +80,7 @@ Page({
   },
   goRelease() {
     wx.navigateTo({
-      url: '/pages/release/index',
+      url: '/pages/publish/index',
     });
   },
 });

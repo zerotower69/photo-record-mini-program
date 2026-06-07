@@ -1,0 +1,5 @@
+<page data-theme="{{theme}}" class="page">
+  <view class="stories-placeholder">
+    <text>故事集</text>
+  </view>
+</page>

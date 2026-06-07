@@ -1,10 +1,12 @@
-@import '/variable.less';
+@import '/styles/theme.less';
 
 .custom-tab-bar {
-  --td-tab-bar-height: @tab-bar-height;
+  .themed(background-color, --gb-bg-secondary, @bg-secondary);
+  .themed(border-top-color, --gb-border-color, @border-color);
+  border-top: 1rpx solid;
 
   &-item {
     margin: 0;
-    padding: 16rpx 24rpx;
+    padding: var(--gb-space-sm, @space-sm);
   }
 }

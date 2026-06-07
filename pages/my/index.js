@@ -70,9 +70,7 @@ Page({
   },
 
   onLogin(e) {
-    wx.navigateTo({
-      url: '/pages/login/login',
-    });
+    wx.showToast({ title: '登录功能开发中', icon: 'none' });
   },
 
   onNavigateTo() {

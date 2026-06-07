@@ -1,0 +1,10 @@
+// ========================================
+// Mixin - themed
+// 同时输出 LESS 静态值作为回退和 CSS 变量作为运行时值
+// 用法: .themed(background-color, --gb-bg-secondary, @bg-secondary);
+// ========================================
+
+.themed(@property, @css-var, @fallback) {
+  @{property}: @fallback;
+  @{property}: var(@css-var, @fallback);
+}

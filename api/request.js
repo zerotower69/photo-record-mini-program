@@ -1,7 +1,6 @@
 import config from '~/config';
 
 const { baseUrl } = config;
-const delay = config.isMock ? 500 : 0;
 function request(url, method = 'GET', data = {}) {
   const header = {
     'content-type': 'application/json',
@@ -20,7 +19,6 @@ function request(url, method = 'GET', data = {}) {
       dataType: 'json', // 微信官方文档中介绍会对数据进行一次JSON.parse
       header,
       success(res) {
-        setTimeout(() => {
           // HTTP状态码为200才视为成功
           if (res.code === 200) {
             resolve(res);
@@ -28,14 +26,11 @@ function request(url, method = 'GET', data = {}) {
             // wx.request的特性，只要有响应就会走success回调，所以在这里判断状态，非200的均视为请求失败
             reject(res);
           }
-        }, delay);
-      },
-      fail(err) {
-        setTimeout(() => {
+        },
+        fail(err) {
           // 断网、服务器挂了都会fail回调，直接reject即可
           reject(err);
-        }, delay);
-      },
+        },
     });
   });
 }

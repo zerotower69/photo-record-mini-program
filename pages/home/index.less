@@ -3,10 +3,12 @@
 @home-tab-item-height: 96rpx;
 
 .home-container {
-  height: calc(100vh - @tab-bar-height);
+  // 100vh - tab bar - navbar total height
+  height: calc(100vh - @tab-bar-height - var(--navbar-h, 0px));
+  .themed(background-color, --gb-bg-primary, @bg-primary);
 
   .home-content {
-    height: calc(100% - @nav-bar-height);
+    height: 100%;
   }
 
   .t-tabs {
@@ -18,7 +20,7 @@
     &__content {
       height: calc(100% - @home-tab-item-height);
       overflow: auto;
-      background-color: @bg-color;
+      .themed(background-color, --gb-bg-primary, @bg-primary);
     }
   }
 
@@ -28,7 +30,6 @@
     flex-wrap: wrap;
     gap: 24rpx 12rpx;
     padding: 24rpx;
-    background-color: @bg-color;
   }
 }
 

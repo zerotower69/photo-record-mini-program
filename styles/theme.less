@@ -1,0 +1,20 @@
+// ========================================
+// 主题入口 - 聚合所有 Token 和 Mixin
+// 在页面/组件 LESS 文件中通过 @import '/styles/theme.less' 引入
+// ========================================
+
+// Token 定义
+@import './tokens/colors.less';
+@import './tokens/spacing.less';
+@import './tokens/typography.less';
+@import './tokens/radius.less';
+@import './tokens/shadow.less';
+
+// Mixin 工具
+@import './mixins/themed.less';
+@import './mixins/layout.less';
+@import './mixins/text.less';
+
+// 主题 CSS 变量
+@import './themes/light.less';
+@import './themes/dark.less';

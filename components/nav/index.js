@@ -18,23 +18,18 @@ Component({
         isSidebar: true,
       },
       {
+        title: '故事集',
+        url: 'pages/stories/index',
+        isSidebar: true,
+      },
+      {
         title: '搜索页',
         url: 'pages/search/index',
         isSidebar: false,
       },
       {
         title: '发布页',
-        url: 'pages/release/index',
-        isSidebar: false,
-      },
-      {
-        title: '消息列表页',
-        url: 'pages/message/index',
-        isSidebar: true,
-      },
-      {
-        title: '对话页',
-        url: 'pages/chat/index',
+        url: 'pages/publish/index',
         isSidebar: false,
       },
       {
@@ -50,16 +45,6 @@ Component({
       {
         title: '设置页',
         url: 'pages/setting/index',
-        isSidebar: false,
-      },
-      {
-        title: '数据图表页',
-        url: 'pages/dataCenter/index',
-        isSidebar: false,
-      },
-      {
-        title: '登录注册页',
-        url: 'pages/login/login',
         isSidebar: false,
       },
     ],

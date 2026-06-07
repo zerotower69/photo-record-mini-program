@@ -1,3 +1,4 @@
+<view style="--navbar-h: {{navbarHeight}}px;">
 <nav nav-type="search" />
 <view class="home-container">
   <view class="home-content">
@@ -46,3 +47,4 @@
   </t-button>
 </view>
 <t-message id="t-message" />
+</view>

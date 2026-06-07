@@ -1,0 +1,43 @@
+// ========================================
+// 设计 Token - 色板定义
+// 薄荷绿清新风格
+// ========================================
+
+// ---- 品牌色 ----
+@brand: #5CB8A5;
+@brand-light: #7EC9B8;
+@brand-dark: #4A9A8B;
+@brand-active: #3D8B7D;
+
+// ---- 文字色 ----
+@text-primary: #1A1A1A;
+@text-secondary: #666666;
+@text-placeholder: #999999;
+@text-disabled: #CCCCCC;
+@text-inverse: #FFFFFF;
+
+// ---- 背景色 ----
+@bg-primary: #F5F9F7;
+@bg-secondary: #FFFFFF;
+@bg-card: #FFFFFF;
+@bg-mask: rgba(0, 0, 0, 0.5);
+
+// ---- 边框色 ----
+@border-color: #E8EDEB;
+@border-color-light: #F0F4F2;
+
+// ---- 语义色 ----
+@success: #52C41A;
+@warning: #FAAD14;
+@error: #FF4D4F;
+@info: #5CB8A5;
+
+// ---- 薄荷绿渐变 ----
+@brand-gradient: linear-gradient(135deg, #5CB8A5, #7EC9B8);
+
+// ---- CSS 变量名（供 themed mixin 引用） ----
+// 使用: var(--gb-brand, @brand)
+
+// 向后兼容（旧模板变量）
+@bg-color: @bg-primary;
+@bg-color-white: @bg-secondary;
