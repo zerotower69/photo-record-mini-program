@@ -14,32 +14,29 @@
 
   <view class="settings-panel__section">
     <view class="settings-panel__section-title">轮播图</view>
-    <t-cell-group>
-      <t-cell title="多图轮播">
+    <t-form label-align="left" colon>
+      <t-form-item label="多图轮播">
         <t-switch
-          slot="rightIcon"
           value="{{showCarousel}}"
           bind:change="onShowCarouselChange"
         />
-      </t-cell>
-      <t-cell wx:if="{{showCarousel}}" title="自动播放">
+      </t-form-item>
+      <t-form-item wx:if="{{showCarousel}}" label="自动播放">
         <t-switch
-          slot="rightIcon"
           value="{{carouselAutoplay}}"
           bind:change="onCarouselAutoplayChange"
         />
-      </t-cell>
-      <t-cell wx:if="{{showCarousel && carouselAutoplay}}" title="间隔时长(秒)">
+      </t-form-item>
+      <t-form-item wx:if="{{showCarousel && carouselAutoplay}}" label="间隔时长(秒)">
         <t-input
-          slot="note"
           value="{{carouselInterval}}"
           type="digit"
           placeholder="3"
-          style="width: 120rpx; text-align: right;"
+          style="width: 160rpx;"
           bind:change="onCarouselIntervalChange"
         />
-      </t-cell>
-    </t-cell-group>
+      </t-form-item>
+    </t-form>
   </view>
 
   <view class="settings-panel__section">
