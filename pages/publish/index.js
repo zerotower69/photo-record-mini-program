@@ -4,6 +4,8 @@
 // edit 模式：预填已有数据，支持增删图片，调用 updateCollection
 // ========================================
 
+const DRAG_LONG_PRESS_MS = 300;
+
 Page({
   data: {
     // 模式
@@ -15,6 +17,8 @@ Page({
     tagIds: [],       // 已选标签 ID 列表
     groupId: '',      // 已选分组 ID
     isSubmitting: false, // 是否正在提交
+    dragIndex: -1,      // 当前拖拽中的图片索引
+    dragStyle: '',      // 拖拽中图片的动态样式（translate + scale）
 
     // 编辑模式：记录原始 fileID 列表，用于检测删除的图片
     originalFileIDs: [],
@@ -202,6 +206,149 @@ Page({
     const newImages = [...images];
     newImages.splice(index, 1);
     this.setData({ images: newImages });
+  },
+
+  // ---- 图片拖拽排序 ----
+
+  /**
+   * 图片触摸开始：记录起点，启动长按计时器
+   */
+  onImageTouchStart(e) {
+    const { index } = e.currentTarget.dataset;
+    const { images } = this.data;
+    // 仅已成功上传的图片可拖拽
+    if (images[index].uploadStatus !== 'success') return;
+
+    const touch = e.touches[0];
+    this._touchStartX = touch.clientX;
+    this._touchStartY = touch.clientY;
+    this._dragging = false;
+
+    clearTimeout(this._longPressTimer);
+    this._longPressTimer = setTimeout(() => {
+      this._enterDragMode(index, touch.clientX, touch.clientY);
+    }, DRAG_LONG_PRESS_MS);
+  },
+
+  /**
+   * 进入拖拽模式：震动反馈 + 测量网格位置
+   */
+  async _enterDragMode(index, startX, startY) {
+    this._dragging = true;
+    this._dragStartX = startX;
+    this._dragStartY = startY;
+    this._dragIndex = index;
+
+    // 测量所有格子的屏幕位置，用于交换检测
+    this._gridCells = await this._measureGridCells();
+
+    wx.vibrateShort({ type: 'medium' });
+    this.setData({
+      dragIndex: index,
+      dragStyle: this._buildDragStyle(0, 0),
+    });
+  },
+
+  /**
+   * 图片触摸移动：拖拽跟随 + 交换检测
+   */
+  onImageTouchMove(e) {
+    if (!this._dragging) {
+      // 非拖拽状态：手指移动超过阈值则取消长按
+      const dx = Math.abs(e.touches[0].clientX - this._touchStartX);
+      const dy = Math.abs(e.touches[0].clientY - this._touchStartY);
+      if (dx > 10 || dy > 10) clearTimeout(this._longPressTimer);
+      return;
+    }
+
+    const touch = e.touches[0];
+    const dx = touch.clientX - this._dragStartX;
+    const dy = touch.clientY - this._dragStartY;
+
+    this.setData({ dragStyle: this._buildDragStyle(dx, dy) });
+    this._checkGridSwap(touch.clientX, touch.clientY);
+  },
+
+  /**
+   * 图片触摸结束：回弹动画 + 清除拖拽态
+   */
+  onImageTouchEnd() {
+    clearTimeout(this._longPressTimer);
+    if (!this._dragging) return;
+    this._dragging = false;
+
+    // 回弹归位动画
+    this.setData({
+      dragStyle: this._buildDragStyle(0, 0) + ' transition: transform 0.2s ease;',
+    });
+
+    setTimeout(() => {
+      this.setData({ dragIndex: -1, dragStyle: '' });
+    }, 200);
+  },
+
+  /**
+   * 构建拖拽动态样式
+   */
+  _buildDragStyle(dx, dy) {
+    return `transform: translate(${dx}px, ${dy}px) scale(1.05); z-index: 10; box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.2);`;
+  },
+
+  /**
+   * 测量所有图片格子的屏幕位置
+   */
+  _measureGridCells() {
+    return new Promise((resolve) => {
+      const query = wx.createSelectorQuery();
+      query.selectAll('.image-item').boundingClientRect();
+      query.exec((res) => {
+        resolve(res[0] || []);
+      });
+    });
+  },
+
+  /**
+   * 网格交换检测：判断手指落在哪个格子，触发交换
+   */
+  _checkGridSwap(clientX, clientY) {
+    const { dragIndex, images } = this.data;
+    const cells = this._gridCells;
+    if (!cells || cells.length === 0) return;
+
+    // 查找手指坐标落入的格子
+    let targetIndex = -1;
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      if (clientX >= cell.left && clientX <= cell.right &&
+          clientY >= cell.top && clientY <= cell.bottom) {
+        targetIndex = i;
+        break;
+      }
+    }
+
+    if (targetIndex === -1 || targetIndex === dragIndex) return;
+    if (targetIndex >= images.length) return;
+
+    // 交换数组元素
+    const newImages = [...images];
+    const [moved] = newImages.splice(dragIndex, 1);
+    newImages.splice(targetIndex, 0, moved);
+
+    // 重置拖拽基准，避免交换后跳动
+    this._dragStartX = clientX;
+    this._dragStartY = clientY;
+    this._dragIndex = targetIndex;
+
+    // DOM 更新后重新测量格子位置
+    this._measureGridCells().then((newCells) => {
+      this._gridCells = newCells;
+    });
+
+    this.setData({
+      images: newImages,
+      dragIndex: targetIndex,
+      dragStyle: this._buildDragStyle(0, 0),
+    });
   },
 
   /**

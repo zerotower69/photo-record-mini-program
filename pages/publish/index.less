@@ -59,6 +59,12 @@
   height: 200rpx;
   border-radius: var(--gb-radius-md, 16rpx);
   overflow: hidden;
+
+  &--dragging {
+    z-index: 10;
+    opacity: 0.9;
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+  }
 }
 
 .image-preview {

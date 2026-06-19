@@ -14,7 +14,14 @@
       <view class="image-grid">
         <!-- 已选图片预览 -->
         <block wx:for="{{images}}" wx:key="index">
-          <view class="image-item">
+          <view
+            class="image-item {{dragIndex === index ? 'image-item--dragging' : ''}}"
+            style="{{dragIndex === index ? dragStyle : ''}}"
+            data-index="{{index}}"
+            bind:touchstart="onImageTouchStart"
+            bind:touchmove="onImageTouchMove"
+            bind:touchend="onImageTouchEnd"
+          >
             <image class="image-preview" src="{{item.tempFileURL}}" mode="aspectFill" />
             <!-- 上传状态 -->
             <view wx:if="{{item.uploadStatus === 'uploading'}}" class="image-status image-status--uploading">
