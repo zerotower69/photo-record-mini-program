@@ -110,3 +110,13 @@ miniprogram_npm
 
 project.private.config.json
 cloudfunctions/**/package-lock.json
+
+# Claude Code 本地工具与缓存
+.agents/
+.claude/worktrees/
+.claude/skills/cloudbase
+skills-lock.json
+
+# LESS 编译产物（项目以 .less 为源）
+styles/themes/light.css
+styles/components/common.css
