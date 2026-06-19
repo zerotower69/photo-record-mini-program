@@ -75,6 +75,13 @@ Page({
       this.setData({ homeTabs: store.data.homeTabs })
     }
     this.syncSwiperSettings()
+
+    // previewImage 关闭也会触发 onShow，跳过刷新
+    if (this._skipRefresh) {
+      this._skipRefresh = false
+      return
+    }
+
     // 非首次进入时刷新
     if (this._loaded) {
       this.setData({ pageNum: 1, leftItems: [], rightItems: [], loading: true })

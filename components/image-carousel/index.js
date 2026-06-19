@@ -40,6 +40,11 @@ Component({
       const urls = images.map((img) => img.tempFileURL || img.fileID).filter(Boolean);
       if (urls.length === 0) return;
 
+      // 阻止预览关闭后 onShow 刷新数据
+      const pages = getCurrentPages();
+      const page = pages[pages.length - 1];
+      if (page) page._skipRefresh = true;
+
       wx.previewImage({
         urls,
         current: urls[current] || urls[0],
