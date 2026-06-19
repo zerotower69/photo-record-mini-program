@@ -114,8 +114,8 @@ exports.main = async (event, context) => {
       if (!Array.isArray(images) || images.length === 0) {
         return { code: 1, msg: '至少需要一张图片', data: null };
       }
-      if (images.length > 9) {
-        return { code: 1, msg: '最多支持 9 张图片', data: null };
+      if (images.length > 20) {
+        return { code: 1, msg: '最多支持 20 张图片', data: null };
       }
       // 校验每张图片数据格式
       for (let i = 0; i < images.length; i++) {

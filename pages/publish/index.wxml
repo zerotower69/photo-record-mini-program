@@ -9,7 +9,7 @@
     <view class="section">
       <view class="section-title">
         <text>选择图片</text>
-        <text class="section-count">({{images.length}}/9)</text>
+        <text class="section-count">({{images.length}}/20)</text>
       </view>
       <view class="image-grid">
         <!-- 已选图片预览 -->
@@ -32,13 +32,13 @@
         </block>
 
         <!-- 添加按钮 -->
-        <view wx:if="{{images.length < 9}}" class="image-add" bindtap="onChooseImage">
+        <view wx:if="{{images.length < 20}}" class="image-add" bindtap="onChooseImage">
           <t-icon name="add" size="48rpx" color="var(--gb-text-placeholder, #999999)" />
           <text class="image-add-text">添加图片</text>
         </view>
       </view>
       <view wx:if="{{images.length === 0}}" class="image-tip">
-        <text>请选择 1-9 张图片</text>
+        <text>请选择 1-20 张图片</text>
       </view>
     </view>
 

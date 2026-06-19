@@ -40,8 +40,8 @@ exports.main = async (event, context) => {
     return { code: 1, msg: '参数不完整：至少需要一张图片', data: null };
   }
 
-  if (images.length > 9) {
-    return { code: 1, msg: '最多支持 9 张图片', data: null };
+  if (images.length > 20) {
+    return { code: 1, msg: '最多支持 20 张图片', data: null };
   }
 
   // 校验每张图片数据格式

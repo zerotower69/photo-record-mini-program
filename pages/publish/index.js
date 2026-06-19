@@ -114,14 +114,14 @@ Page({
   },
 
   /**
-   * 选择图片（1-9 张）
+   * 选择图片（1-20 张）
    */
   onChooseImage() {
     const { images } = this.data;
-    const remaining = 9 - images.length;
+    const remaining = 20 - images.length;
 
     if (remaining <= 0) {
-      wx.showToast({ title: '最多选择9张图片', icon: 'none' });
+      wx.showToast({ title: '最多选择20张图片', icon: 'none' });
       return;
     }
 
